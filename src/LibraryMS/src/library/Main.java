@@ -10,40 +10,18 @@ import java.awt.*;
 import java.io.*;
 import java.util.Properties;
 
-/**
- * ═══════════════════════════════════════════════════════════════════
- *  Library Management System — Main Entry Point
- * ═══════════════════════════════════════════════════════════════════
- *
- *  HOW TO RUN IN ECLIPSE
- *  ─────────────────────
- *  1. File → New → Java Project  (name: LibraryMS)
- *  2. Copy all src/ folders into the project's src/ folder.
- *  3. Download mysql-connector-j-8.x.x.jar from:
- *       https://dev.mysql.com/downloads/connector/j/
- *  4. Right-click project → Build Path → Add External JARs → select the jar.
- *  5. Run database_setup.sql in MySQL Workbench (or the MySQL CLI).
- *  6. Right-click Main.java → Run As → Java Application.
- *  7. Enter your MySQL credentials in the dialog that appears.
- *
- *  DEFAULT ADMIN ACCOUNT
- *  ─────────────────────
- *  Username : admin
- *  Password : Admin@123
- * ═══════════════════════════════════════════════════════════════════
- */
 public class Main {
 
     private static final String CONFIG_FILE = "db_config.properties";
 
     public static void main(String[] args) {
-        // ── 1. Set look & feel ──────────────────────────────────────────────
+        // set look and feel
         configureUI();
 
-        // ── 2. Try to auto-connect from saved config ─────────────────────
+        // autoconnect
         boolean autoConnected = tryAutoConnect();
 
-        // ── 3. If auto-connect failed, show the config dialog ────────────
+        // show config dialog if autoconnect failed
         if (!autoConnected) {
             boolean connected = showDBConfigDialog();
             if (!connected) {
@@ -55,11 +33,11 @@ public class Main {
             }
         }
 
-        // ── 4. Launch login screen ───────────────────────────────────────
+        // login screen 
         SwingUtilities.invokeLater(LoginFrame::new);
     }
 
-    // ── AUTO-CONNECT ─────────────────────────────────────────────────────────
+    // autoconnect
     private static boolean tryAutoConnect() {
         File f = new File(CONFIG_FILE);
         if (!f.exists()) return false;
@@ -84,22 +62,25 @@ public class Main {
         return DatabaseConnection.configure(url, user, "");
     }
 
-    // ── CONFIG DIALOG ─────────────────────────────────────────────────────────
     private static boolean showDBConfigDialog() {
-        // We need a parent frame but we haven't shown anything yet
         JFrame dummy = new JFrame();
+        dummy.setSize(1, 1);
+        dummy.setLocationRelativeTo(null);
         dummy.setUndecorated(true);
         dummy.setVisible(true);
-        dummy.setLocationRelativeTo(null);
 
         DBConfigDialog dialog = new DBConfigDialog(dummy);
-        dialog.setVisible(true);       // blocks until closed
+        dialog.pack();
+        dialog.setMinimumSize(new Dimension(520, 500));
+        dialog.setSize(560, 560);
+        dialog.setLocationRelativeTo(null);
+        dialog.setVisible(true);
 
         dummy.dispose();
         return dialog.isConnected();
     }
-
-    // ── UI SETUP ─────────────────────────────────────────────────────────────
+    
+    // UI Setup
     private static void configureUI() {
         // Use the system look and feel as base, then override colours
         try {
@@ -107,30 +88,30 @@ public class Main {
         } catch (Exception ignored) {}
 
         // Global defaults that Swing respects
-        UIManager.put("Panel.background",            Theme.BG_DARK);
-        UIManager.put("OptionPane.background",        Theme.BG_PANEL);
+        UIManager.put("Panel.background", Theme.BG_DARK);
+        UIManager.put("OptionPane.background", Theme.BG_PANEL);
         UIManager.put("OptionPane.messageForeground", Theme.TEXT_PRIMARY);
-        UIManager.put("Button.background",            Theme.BG_CARD);
-        UIManager.put("Button.foreground",            Theme.TEXT_PRIMARY);
-        UIManager.put("TextField.background",         Theme.BG_CARD);
-        UIManager.put("TextField.foreground",         Theme.TEXT_PRIMARY);
-        UIManager.put("TextField.caretForeground",    Theme.ACCENT);
-        UIManager.put("PasswordField.background",     Theme.BG_CARD);
-        UIManager.put("PasswordField.foreground",     Theme.TEXT_PRIMARY);
-        UIManager.put("ComboBox.background",          Theme.BG_CARD);
-        UIManager.put("ComboBox.foreground",          Theme.TEXT_PRIMARY);
-        UIManager.put("ScrollPane.background",        Theme.BG_DARK);
-        UIManager.put("Viewport.background",          Theme.BG_DARK);
-        UIManager.put("TabbedPane.background",        Theme.BG_PANEL);
-        UIManager.put("TabbedPane.foreground",        Theme.TEXT_PRIMARY);
-        UIManager.put("TabbedPane.selected",          Theme.BG_CARD);
-        UIManager.put("SplitPane.background",         Theme.BG_DARK);
-        UIManager.put("SplitPaneDivider.background",  Theme.BORDER);
-        UIManager.put("Spinner.background",           Theme.BG_CARD);
-        UIManager.put("Spinner.foreground",           Theme.TEXT_PRIMARY);
-        UIManager.put("CheckBox.background",          Theme.BG_CARD);
-        UIManager.put("CheckBox.foreground",          Theme.TEXT_PRIMARY);
-        UIManager.put("Label.foreground",             Theme.TEXT_PRIMARY);
+        UIManager.put("Button.background", Theme.BG_CARD);
+        UIManager.put("Button.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("TextField.background", Theme.BG_CARD);
+        UIManager.put("TextField.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("TextField.caretForeground",  Theme.ACCENT);
+        UIManager.put("PasswordField.background",  Theme.BG_CARD);
+        UIManager.put("PasswordField.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("ComboBox.background", Theme.BG_CARD);
+        UIManager.put("ComboBox.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("ScrollPane.background", Theme.BG_DARK);
+        UIManager.put("Viewport.background", Theme.BG_DARK);
+        UIManager.put("TabbedPane.background", Theme.BG_PANEL);
+        UIManager.put("TabbedPane.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("TabbedPane.selected", Theme.BG_CARD);
+        UIManager.put("SplitPane.background", Theme.BG_DARK);
+        UIManager.put("SplitPaneDivider.background", Theme.BORDER);
+        UIManager.put("Spinner.background", Theme.BG_CARD);
+        UIManager.put("Spinner.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("CheckBox.background", Theme.BG_CARD);
+        UIManager.put("CheckBox.foreground", Theme.TEXT_PRIMARY);
+        UIManager.put("Label.foreground", Theme.TEXT_PRIMARY);
 
         // Anti-aliased fonts
         System.setProperty("awt.useSystemAAFontSettings", "on");

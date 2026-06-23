@@ -42,7 +42,7 @@ public class ViewBooksPanel extends JPanel {
         countLabel.setFont(Theme.FONT_BODY);
         p.add(countLabel, BorderLayout.WEST);
 
-        JButton refresh = UIFactory.primaryBtn("↻  Refresh");
+        JButton refresh = UIFactory.primaryBtn("Refresh");
         refresh.addActionListener(e -> loadData());
         p.add(refresh, BorderLayout.EAST);
         return p;

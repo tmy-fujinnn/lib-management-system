@@ -7,21 +7,19 @@ import javax.swing.JOptionPane;
 
 /**
  * Singleton database connection manager.
- * Credentials are supplied at runtime via DBConfigDialog — no hardcoding needed.
+ * supplied at runtime via DBConfigDialog.
  */
+
 public class DatabaseConnection {
 
-    private static String     dbUrl    = null;
-    private static String     dbUser   = null;
-    private static String     dbPass   = null;
+    private static String dbUrl = null;
+    private static String dbUser = null;
+    private static String dbPass = null;
     private static Connection connection = null;
 
     private DatabaseConnection() {}
 
-    /**
-     * Called by DBConfigDialog with the user-supplied credentials.
-     * Returns true if a test connection succeeds.
-     */
+     // Called by DBConfigDialog with the user-supplied credentials.
     public static boolean configure(String url, String user, String password) {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -45,7 +43,7 @@ public class DatabaseConnection {
         }
     }
 
-    /** Returns an open connection, creating one if needed. */
+    // Returns an open connection, creating one if needed. 
     public static Connection getConnection() {
         if (dbUrl == null) {
             JOptionPane.showMessageDialog(null,

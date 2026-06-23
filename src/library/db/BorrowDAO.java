@@ -8,10 +8,9 @@ import java.util.List;
 
 public class BorrowDAO {
 
-    /**
-     * Borrow a book for a user. Decrements available copies.
-     * Returns empty string on success, error message on failure.
-     */
+     // Borrow a book for a user. Decrements available copies.
+     // Returns empty string on success, error message on failure.
+	
     public String borrowBook(int bookId, String username, Date dueDate) {
         Connection conn = DatabaseConnection.getConnection();
         if (conn == null) return "No database connection.";
@@ -67,9 +66,9 @@ public class BorrowDAO {
         }
     }
 
-    /**
-     * Return a borrowed book. Increments available copies.
-     */
+
+    // Return a borrowed book. Increments available copies.
+    
     public String returnBook(int recordId) {
         Connection conn = DatabaseConnection.getConnection();
         if (conn == null) return "No database connection.";
@@ -112,9 +111,8 @@ public class BorrowDAO {
         }
     }
 
-    /**
-     * Get all borrow records (admin) or records for a specific user.
-     */
+    
+    // Get all borrow records (admin) or records for a specific user.
     public List<BorrowRecord> getRecords(String usernameFilter) throws SQLException {
         List<BorrowRecord> list = new ArrayList<>();
         boolean adminAll = (usernameFilter == null || usernameFilter.isEmpty());
@@ -149,7 +147,7 @@ public class BorrowDAO {
         return list;
     }
 
-    /** Mark all overdue records (status update job). */
+    // Mark all overdue records (status update job).
     public void syncOverdueStatuses() {
         String sql = "UPDATE borrow_records SET status='overdue' " +
                      "WHERE status='borrowed' AND due_date < CURDATE()";

@@ -29,8 +29,8 @@ public class ReportsPanel extends JPanel {
     private JPanel buildHeader() {
         JPanel p = new JPanel(new BorderLayout());
         p.setBackground(Theme.BG_DARK);
-        JLabel heading = UIFactory.heading("📊  Library Reports & Summary");
-        JLabel date    = UIFactory.label("Generated: " + new SimpleDateFormat("MMMM dd, yyyy  HH:mm").format(new Date()));
+        JLabel heading = UIFactory.heading("Library Reports & Summary");
+        JLabel date = UIFactory.label("Generated: " + new SimpleDateFormat("MMMM dd, yyyy  HH:mm").format(new Date()));
         p.add(heading, BorderLayout.WEST);
         p.add(date,    BorderLayout.EAST);
         return p;
@@ -41,8 +41,8 @@ public class ReportsPanel extends JPanel {
         p.setBackground(Theme.BG_DARK);
 
         GridBagConstraints gc = new GridBagConstraints();
-        gc.fill    = GridBagConstraints.BOTH;
-        gc.insets  = new Insets(8, 8, 8, 8);
+        gc.fill = GridBagConstraints.BOTH;
+        gc.insets = new Insets(8, 8, 8, 8);
         gc.weightx = 1;
 
         // Row 0 – stat cards
@@ -56,7 +56,7 @@ public class ReportsPanel extends JPanel {
         return p;
     }
 
-    // ── STAT CARDS ────────────────────────────────────────────────────────────
+    // STAT CARDS 
     private JPanel buildStatCards() {
         JPanel row = new JPanel(new GridLayout(1, 5, 12, 0));
         row.setBackground(Theme.BG_DARK);
@@ -68,11 +68,11 @@ public class ReportsPanel extends JPanel {
             int totalBorrowed  = bookDAO.getTotalBorrowed();
             int overdue        = bookDAO.getOverdueCount();
 
-            row.add(statCard("📚", "Titles",     String.valueOf(totalBooks),     Theme.ACCENT));
-            row.add(statCard("📦", "Total Copies",String.valueOf(totalCopies),   new Color(129,140,248)));
-            row.add(statCard("✅", "Available",  String.valueOf(totalAvailable), Theme.SUCCESS));
-            row.add(statCard("🔖", "Borrowed",   String.valueOf(totalBorrowed),  Theme.WARNING));
-            row.add(statCard("⚠️", "Overdue",    String.valueOf(overdue),        Theme.DANGER));
+            row.add(statCard("", "Titles", String.valueOf(totalBooks),Theme.ACCENT));
+            row.add(statCard("", "Total Copies",String.valueOf(totalCopies), new Color(129,140,248)));
+            row.add(statCard("", "Available", String.valueOf(totalAvailable), Theme.SUCCESS));
+            row.add(statCard("", "Borrowed", String.valueOf(totalBorrowed), Theme.WARNING));
+            row.add(statCard("", "Overdue", String.valueOf(overdue), Theme.DANGER));
         } catch (SQLException ex) {
             row.add(new JLabel("Error loading stats: " + ex.getMessage()));
         }
@@ -104,7 +104,7 @@ public class ReportsPanel extends JPanel {
         return card;
     }
 
-    // ── TWO TABLES ────────────────────────────────────────────────────────────
+    // Tables
     private JPanel buildTwoTables() {
         JPanel p = new JPanel(new GridLayout(1, 2, 14, 0));
         p.setBackground(Theme.BG_DARK);
@@ -161,9 +161,9 @@ public class ReportsPanel extends JPanel {
         return p;
     }
 
-    // ── EXPORT TO CSV ─────────────────────────────────────────────────────────
+    // EXPORT TO CSV 
     private JButton buildExportBtn(DefaultTableModel m, String filename) {
-        JButton btn = UIFactory.neutralBtn("⬇  Export CSV");
+        JButton btn = UIFactory.neutralBtn("Export CSV");
         btn.addActionListener(e -> exportCSV(m, filename));
         return btn;
     }

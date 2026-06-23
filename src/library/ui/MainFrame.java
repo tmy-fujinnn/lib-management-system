@@ -14,7 +14,7 @@ public class MainFrame extends JFrame {
     private JButton[] navButtons;
 
     public MainFrame(User user) {
-        super("Library Management System");
+        super("HIRAYA - Library Management System");
         this.currentUser = user;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setSize(1150, 720);
@@ -30,7 +30,7 @@ public class MainFrame extends JFrame {
         setVisible(true);
     }
 
-    // ── SIDEBAR ───────────────────────────────────────────────────────────────
+    // SIDEBAR
     private JPanel buildSidebar() {
         JPanel sidebar = new JPanel();
         sidebar.setPreferredSize(new Dimension(210, 0));
@@ -38,7 +38,7 @@ public class MainFrame extends JFrame {
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
         sidebar.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Theme.BORDER));
 
-        // ── Logo ──
+        // Logo
         JPanel logo = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 14));
         logo.setBackground(Theme.BG_PANEL);
         logo.setMaximumSize(new Dimension(210, 58));
@@ -46,7 +46,7 @@ public class MainFrame extends JFrame {
 
         JLabel icon  = new JLabel("📚");
         icon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 20));
-        JLabel title = new JLabel("Library MS");
+        JLabel title = new JLabel("HIRAYA - Library MS");
         title.setFont(new Font("Segoe UI", Font.BOLD, 15));
         title.setForeground(Theme.ACCENT);
         logo.add(icon); logo.add(title);
@@ -68,7 +68,7 @@ public class MainFrame extends JFrame {
         wname.setFont(new Font("Segoe UI", Font.BOLD, 14));
         wname.setForeground(Theme.ACCENT);
 
-        JLabel wrole = new JLabel(currentUser.isAdmin() ? "🔑 Administrator" : "👤 Member");
+        JLabel wrole = new JLabel(currentUser.isAdmin() ? "Administrator" : "Member");
         wrole.setFont(Theme.FONT_SMALL);
         wrole.setForeground(currentUser.isAdmin() ? Theme.WARNING : Theme.SUCCESS);
 
@@ -78,13 +78,13 @@ public class MainFrame extends JFrame {
         // ── Nav Items ──
         // label, emoji, adminOnly
         Object[][] navDefs = {
-            {"View Books",    "📖", false},
-            {"Add Book",      "➕", true },
-            {"Search",        "🔍", false},
-            {"Update Book",   "✏️",  true },
-            {"Delete Book",   "🗑️", true },
-            {"Borrow / Return","🔖", false},
-            {"Reports",       "📊", false},
+            {"View Books",    "", false},
+            {"Add Book",      "", true },
+            {"Search",        "", false},
+            {"Update Book",   "",  true },
+            {"Delete Book",   "", true },
+            {"Borrow / Return","", false},
+            {"Reports",       "", false},
         };
 
         navButtons = new JButton[navDefs.length];
@@ -119,13 +119,13 @@ public class MainFrame extends JFrame {
 
         sidebar.add(Box.createVerticalGlue());
 
-        // ── Separator ──
+        // Separator 
         JSeparator sep = UIFactory.separator();
         sep.setMaximumSize(new Dimension(210, 1));
         sidebar.add(sep);
 
-        // ── Logout ──
-        JButton logout = makeNavButton("🚪", "Logout");
+        // Logout
+        JButton logout = makeNavButton("", "Logout");
         logout.addActionListener(e -> {
             int c = JOptionPane.showConfirmDialog(this,
                 "Are you sure you want to logout?", "Logout", JOptionPane.YES_NO_OPTION);
@@ -167,7 +167,7 @@ public class MainFrame extends JFrame {
         }
     }
 
-    // ── MAIN AREA ─────────────────────────────────────────────────────────────
+    // Main Panel
     private JPanel buildMainArea() {
         JPanel main = new JPanel(new BorderLayout());
         main.setBackground(Theme.BG_DARK);

@@ -7,10 +7,9 @@ import javax.swing.text.JTextComponent;
 import java.awt.*;
 import java.awt.event.*;
 
-/** Factory for consistently themed UI components. */
 public class UIFactory {
 
-    // ── LABELS ────────────────────────────────────────────────────────────────
+    // labels
     public static JLabel heading(String text) {
         JLabel l = new JLabel(text);
         l.setFont(Theme.FONT_HEADING);
@@ -25,7 +24,7 @@ public class UIFactory {
         return l;
     }
 
-    // ── TEXT FIELDS ───────────────────────────────────────────────────────────
+    // text fields
     public static JTextField textField(int cols) {
         JTextField f = new JTextField(cols);
         styleField(f);
@@ -62,7 +61,7 @@ public class UIFactory {
             BorderFactory.createEmptyBorder(6, 10, 6, 10)));
     }
 
-    // ── BUTTONS ───────────────────────────────────────────────────────────────
+    // buttons
     public static JButton button(String text, Color bg) {
         JButton b = new JButton(text) {
             @Override protected void paintComponent(Graphics g) {
@@ -98,7 +97,7 @@ public class UIFactory {
     public static JButton warningBtn(String text)  { return button(text, Theme.WARNING); }
     public static JButton neutralBtn(String text)  { return button(text, Theme.BG_CARD); }
 
-    // ── PANELS ────────────────────────────────────────────────────────────────
+    // panels
     public static JPanel card() {
         JPanel p = new JPanel();
         p.setBackground(Theme.BG_CARD);
@@ -108,7 +107,7 @@ public class UIFactory {
         return p;
     }
 
-    // ── TABLE ─────────────────────────────────────────────────────────────────
+    // table
     public static void styleTable(JTable table) {
         table.setFont(Theme.FONT_BODY);
         table.setForeground(Theme.TEXT_PRIMARY);
@@ -122,7 +121,7 @@ public class UIFactory {
         table.setIntercellSpacing(new Dimension(0, 1));
         table.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
 
-        // Header
+        // header
         JTableHeader header = table.getTableHeader();
         header.setFont(Theme.FONT_BTN);
         header.setBackground(Theme.TABLE_HEAD);
@@ -154,7 +153,7 @@ public class UIFactory {
         return sp;
     }
 
-    // ── SEPARATOR ─────────────────────────────────────────────────────────────
+    // separator
     public static JSeparator separator() {
         JSeparator sep = new JSeparator();
         sep.setForeground(Theme.BORDER);

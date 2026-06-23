@@ -10,9 +10,8 @@ import java.util.Properties;
 
 /**
  * Shown on first launch (or if config is missing/invalid).
- * Saves DB credentials to a local config.properties file so
- * the user doesn't have to re-enter them every time.
  */
+
 public class DBConfigDialog extends JDialog {
 
     private static final String CONFIG_FILE = "db_config.properties";
@@ -37,7 +36,6 @@ public class DBConfigDialog extends JDialog {
 
         add(buildHeader(), BorderLayout.NORTH);
         add(buildForm(),   BorderLayout.CENTER);
-        add(buildFooter(), BorderLayout.SOUTH);
     }
 
     private JPanel buildHeader() {
@@ -81,10 +79,10 @@ public class DBConfigDialog extends JDialog {
         passField = UIFactory.passwordField(16);
 
         // Pre-fill from saved config or sensible defaults
-        hostField.setText(saved.getProperty("db.host",     "localhost"));
-        portField.setText(saved.getProperty("db.port",     "3306"));
-        dbField.setText(  saved.getProperty("db.name",     "library_ms"));
-        userField.setText( saved.getProperty("db.user",    "root"));
+        hostField.setText(saved.getProperty("db.host", "localhost"));
+        portField.setText(saved.getProperty("db.port", "3306"));
+        dbField.setText(  saved.getProperty("db.name", "library_ms"));
+        userField.setText( saved.getProperty("db.user", "root"));
 
         GridBagConstraints gc = new GridBagConstraints();
         gc.insets  = new Insets(7, 8, 7, 8);
@@ -118,7 +116,7 @@ public class DBConfigDialog extends JDialog {
         card.add(rememberBox, gc);
 
         // Connect button
-        JButton connectBtn = UIFactory.successBtn("🔌  Connect to Database");
+        JButton connectBtn = UIFactory.successBtn("Connect to Database");
         connectBtn.setPreferredSize(new Dimension(220, 38));
         gc.gridy = 5; gc.insets = new Insets(10, 8, 6, 8);
         card.add(connectBtn, gc);
@@ -152,17 +150,7 @@ public class DBConfigDialog extends JDialog {
         gc.gridwidth = 1;
     }
 
-    private JPanel buildFooter() {
-        JPanel p = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        p.setBackground(Theme.BG_DARK);
-        p.setBorder(BorderFactory.createEmptyBorder(0, 0, 16, 0));
-        JLabel hint = UIFactory.label("Credentials are stored locally in db_config.properties");
-        hint.setFont(Theme.FONT_SMALL);
-        p.add(hint);
-        return p;
-    }
-
-    // ── CONNECTION ────────────────────────────────────────────────────────────
+    // Connect to database
     private boolean validateAndConnect() {
         String host = hostField.getText().trim();
         String port = portField.getText().trim();
@@ -188,15 +176,15 @@ public class DBConfigDialog extends JDialog {
                      "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
         boolean ok = DatabaseConnection.configure(url, user, pass);
         if (ok) {
-            showStatus("✔  Connected successfully!", true);
+            showStatus("Connected successfully!", true);
             return true;
         } else {
-            showStatus("✖  Connection failed. Check your credentials and that MySQL is running.", false);
+            showStatus("Connection failed. Check your credentials and that MySQL is running.", false);
             return false;
         }
     }
 
-    // ── CONFIG FILE ───────────────────────────────────────────────────────────
+    // Config file
     private Properties loadConfig() {
         Properties p = new Properties();
         File f = new File(CONFIG_FILE);

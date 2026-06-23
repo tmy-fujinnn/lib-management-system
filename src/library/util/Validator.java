@@ -2,10 +2,8 @@ package library.util;
 
 import java.util.regex.Pattern;
 
-/**
- * Central input-validation helpers.
- * All methods return an error message String (empty = valid).
- */
+// All methods return an error message String (empty = valid).
+
 public class Validator {
 
     private static final Pattern ISBN_PATTERN =
@@ -83,7 +81,7 @@ public class Validator {
         return "";
     }
 
-    /** Returns empty string if value is valid, else returns error message. */
+    // Returns empty string if value is valid, else returns error message.
     public static boolean isValid(String errorMsg) {
         return errorMsg == null || errorMsg.isEmpty();
     }

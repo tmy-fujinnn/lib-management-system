@@ -35,21 +35,21 @@ public class AddBookPanel extends JPanel {
         card.setLayout(new GridBagLayout());
 
         GridBagConstraints gc = new GridBagConstraints();
-        gc.insets  = new Insets(7, 8, 7, 8);
-        gc.fill    = GridBagConstraints.HORIZONTAL;
-        gc.anchor  = GridBagConstraints.WEST;
+        gc.insets = new Insets(7, 8, 7, 8);
+        gc.fill = GridBagConstraints.HORIZONTAL;
+        gc.anchor = GridBagConstraints.WEST;
 
-        isbnField      = UIFactory.textField(25);
-        titleField     = UIFactory.textField(25);
-        authorField    = UIFactory.textField(25);
-        genreField     = UIFactory.textField(25);
+        isbnField = UIFactory.textField(25);
+        titleField = UIFactory.textField(25);
+        authorField = UIFactory.textField(25);
+        genreField = UIFactory.textField(25);
         publisherField = UIFactory.textField(25);
-        yearField      = UIFactory.textField(8);
-        copiesField    = UIFactory.textField(8);
+        yearField = UIFactory.textField(8);
+        copiesField = UIFactory.textField(8);
         copiesField.setText("1");
 
         // Heading
-        JLabel heading = UIFactory.heading("📘  Add New Book");
+        JLabel heading = UIFactory.heading("Add New Book");
         gc.gridx = 0; gc.gridy = 0; gc.gridwidth = 4;
         gc.insets = new Insets(4, 8, 16, 8);
         card.add(heading, gc);
@@ -69,8 +69,8 @@ public class AddBookPanel extends JPanel {
         card.add(copiesField, gc);
 
         // Buttons
-        JButton saveBtn  = UIFactory.successBtn("💾  Save Book");
-        JButton clearBtn = UIFactory.neutralBtn("✖  Clear");
+        JButton saveBtn  = UIFactory.successBtn("Save Book");
+        JButton clearBtn = UIFactory.neutralBtn("Clear");
 
         saveBtn.addActionListener(e  -> doSave());
         clearBtn.addActionListener(e -> clearFields());
@@ -132,7 +132,7 @@ public class AddBookPanel extends JPanel {
 
         String result = bookDAO.addBook(book);
         if (result.isEmpty()) {
-            showStatus("✔  Book added successfully!", true);
+            showStatus("Book added successfully!", true);
             clearFields();
         } else {
             showStatus(result, false);

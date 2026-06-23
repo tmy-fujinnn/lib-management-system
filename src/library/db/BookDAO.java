@@ -6,13 +6,12 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Data Access Object for Book entities.
- * Implements CRUDRepository demonstrating Abstraction and Polymorphism.
- */
+// Data Access Object for Book entities.
+// Implements CRUDRepository demonstrating Abstraction and Polymorphism.
+
 public class BookDAO implements CRUDRepository<Book> {
 
-    // ── ADD ──────────────────────────────────────────────────────────────────
+    // ADD 
     public String addBook(Book book) {
         String sql = "INSERT INTO books (isbn, title, author, genre, publisher, " +
                      "year_published, copies_total, copies_available, added_by) " +
@@ -37,10 +36,10 @@ public class BookDAO implements CRUDRepository<Book> {
         }
     }
 
-    // ── VIEW ALL ─────────────────────────────────────────────────────────────
+    // VIEW ALL 
     public List<Book> getAllBooks() throws SQLException {
         List<Book> list = new ArrayList<>();
-        String sql = "SELECT * FROM books ORDER BY title";
+        String sql = "SELECT * FROM books ORDER BY id";
         try (Connection conn = DatabaseConnection.getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
@@ -49,12 +48,12 @@ public class BookDAO implements CRUDRepository<Book> {
         return list;
     }
 
-    // ── SEARCH ───────────────────────────────────────────────────────────────
+    // SEARCH 
     public List<Book> searchBooks(String keyword) throws SQLException {
         List<Book> list = new ArrayList<>();
         String sql = "SELECT * FROM books WHERE " +
                      "title LIKE ? OR author LIKE ? OR isbn LIKE ? OR genre LIKE ? " +
-                     "ORDER BY title";
+                     "ORDER BY id";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             String kw = "%" + keyword.trim() + "%";
@@ -66,7 +65,7 @@ public class BookDAO implements CRUDRepository<Book> {
         return list;
     }
 
-    // ── UPDATE ───────────────────────────────────────────────────────────────
+    // UPDATE 
     public String updateBook(Book book) {
         String sql = "UPDATE books SET isbn=?, title=?, author=?, genre=?, publisher=?, " +
                      "year_published=?, copies_total=?, copies_available=? WHERE id=?";
@@ -90,7 +89,7 @@ public class BookDAO implements CRUDRepository<Book> {
         }
     }
 
-    // ── DELETE ───────────────────────────────────────────────────────────────
+    // DELETE 
     public String deleteBook(int bookId) {
         String sql = "DELETE FROM books WHERE id=?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -103,14 +102,14 @@ public class BookDAO implements CRUDRepository<Book> {
         }
     }
 
-    // ── REPORT DATA ───────────────────────────────────────────────────────────
-    public int getTotalBooks()          throws SQLException { return countQuery("SELECT COUNT(*) FROM books"); }
-    public int getTotalCopies()         throws SQLException { return countQuery("SELECT COALESCE(SUM(copies_total),0) FROM books"); }
-    public int getTotalAvailable()      throws SQLException { return countQuery("SELECT COALESCE(SUM(copies_available),0) FROM books"); }
-    public int getTotalBorrowed()       throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='borrowed'"); }
-    public int getOverdueCount()        throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='overdue' OR (status='borrowed' AND due_date < CURDATE())"); }
+    // REPORT DATA 
+    public int getTotalBooks() throws SQLException { return countQuery("SELECT COUNT(*) FROM books"); }
+    public int getTotalCopies() throws SQLException { return countQuery("SELECT COALESCE(SUM(copies_total),0) FROM books"); }
+    public int getTotalAvailable() throws SQLException { return countQuery("SELECT COALESCE(SUM(copies_available),0) FROM books"); }
+    public int getTotalBorrowed() throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='borrowed'"); }
+    public int getOverdueCount() throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='overdue' OR (status='borrowed' AND due_date < CURDATE())"); }
 
-    /** Genre breakdown: returns Object[][] for table model */
+    // Genre breakdown: returns Object[][] for table model
     public Object[][] getGenreBreakdown() throws SQLException {
         String sql = "SELECT genre, COUNT(*) as cnt, SUM(copies_total) as total_copies " +
                      "FROM books GROUP BY genre ORDER BY cnt DESC";
@@ -124,7 +123,7 @@ public class BookDAO implements CRUDRepository<Book> {
         return rows.toArray(new Object[0][]);
     }
 
-    /** Top borrowed books */
+    // Top borrowed books 
     public Object[][] getTopBorrowed() throws SQLException {
         String sql = "SELECT b.title, b.author, COUNT(br.id) as times_borrowed " +
                      "FROM books b LEFT JOIN borrow_records br ON b.id = br.book_id " +
@@ -139,7 +138,7 @@ public class BookDAO implements CRUDRepository<Book> {
         return rows.toArray(new Object[0][]);
     }
 
-    // ── HELPER ───────────────────────────────────────────────────────────────
+    // HELPER 
     private int countQuery(String sql) throws SQLException {
         try (Connection conn = DatabaseConnection.getConnection();
              Statement st = conn.createStatement();
@@ -163,26 +162,26 @@ public class BookDAO implements CRUDRepository<Book> {
         );
     }
 
-    // ── CRUDRepository interface implementations (Polymorphism) ──────────────
+    // CRUDRepository interface implementations (Polymorphism) 
     // These delegate to the named methods above, satisfying the interface contract.
 
-    /** Polymorphism: concrete implementation of CRUDRepository.add() */
+    // CRUDRepository.add() 
     @Override
     public String add(Book book) { return addBook(book); }
 
-    /** Polymorphism: concrete implementation of CRUDRepository.getAll() */
+    // CRUDRepository.getAll() 
     @Override
     public List<Book> getAll() throws SQLException { return getAllBooks(); }
 
-    /** Polymorphism: concrete implementation of CRUDRepository.search() */
+    // CRUDRepository.search() 
     @Override
     public List<Book> search(String keyword) throws SQLException { return searchBooks(keyword); }
 
-    /** Polymorphism: concrete implementation of CRUDRepository.update() */
+    // CRUDRepository.update() 
     @Override
     public String update(Book book) { return updateBook(book); }
 
-    /** Polymorphism: concrete implementation of CRUDRepository.delete() */
+    // CRUDRepository.delete() 
     @Override
     public String delete(int id) { return deleteBook(id); }
 }

@@ -47,7 +47,7 @@ public class UpdateBookPanel extends JPanel {
         add(split, BorderLayout.CENTER);
     }
 
-    // ── TOP: search & select ──────────────────────────────────────────────────
+    // Search and select
     private JPanel buildSearchSection() {
         JPanel p = new JPanel(new BorderLayout(8, 8));
         p.setBackground(Theme.BG_DARK);
@@ -70,7 +70,7 @@ public class UpdateBookPanel extends JPanel {
         UIFactory.styleTable(searchTable);
         searchTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        JButton selectBtn = UIFactory.warningBtn("✏️  Load selected book into editor ↓");
+        JButton selectBtn = UIFactory.warningBtn("Load selected book into editor ↓");
         selectBtn.addActionListener(e -> loadSelectedBook());
 
         p.add(UIFactory.scrollPane(searchTable), BorderLayout.CENTER);
@@ -78,7 +78,7 @@ public class UpdateBookPanel extends JPanel {
         return p;
     }
 
-    // ── BOTTOM: edit form ─────────────────────────────────────────────────────
+    // Edit form (pre-filled)
     private JPanel buildEditSection() {
         JPanel outer = new JPanel(new BorderLayout());
         outer.setBackground(Theme.BG_DARK);
@@ -91,14 +91,14 @@ public class UpdateBookPanel extends JPanel {
         gc.fill   = GridBagConstraints.HORIZONTAL;
         gc.anchor = GridBagConstraints.WEST;
 
-        isbnField      = UIFactory.textField(20);
-        titleField     = UIFactory.textField(20);
-        authorField    = UIFactory.textField(20);
-        genreField     = UIFactory.textField(20);
+        isbnField = UIFactory.textField(20);
+        titleField = UIFactory.textField(20);
+        authorField = UIFactory.textField(20);
+        genreField = UIFactory.textField(20);
         publisherField = UIFactory.textField(20);
-        yearField      = UIFactory.textField(8);
-        totalField     = UIFactory.textField(8);
-        availField     = UIFactory.textField(8);
+        yearField = UIFactory.textField(8);
+        totalField = UIFactory.textField(8);
+        availField = UIFactory.textField(8);
 
         JLabel heading = UIFactory.heading("2. Edit book details");
         gc.gridx = 0; gc.gridy = 0; gc.gridwidth = 4;
@@ -107,12 +107,12 @@ public class UpdateBookPanel extends JPanel {
         gc.gridwidth = 1;
         gc.insets = new Insets(6, 8, 6, 8);
 
-        addRow(editCard, gc, 1, "ISBN *",      isbnField,    "Title *",        titleField);
-        addRow(editCard, gc, 2, "Author *",    authorField,  "Genre",          genreField);
-        addRow(editCard, gc, 3, "Publisher",   publisherField,"Year *",        yearField);
+        addRow(editCard, gc, 1, "ISBN *", isbnField,  "Title *", titleField);
+        addRow(editCard, gc, 2, "Author *", authorField,  "Genre", genreField);
+        addRow(editCard, gc, 3, "Publisher", publisherField,"Year *", yearField);
         addRow(editCard, gc, 4, "Total Copies *", totalField,"Available Copies *", availField);
 
-        JButton updateBtn = UIFactory.successBtn("💾  Save Changes");
+        JButton updateBtn = UIFactory.successBtn("Save Changes");
         JButton resetBtn  = UIFactory.neutralBtn("Reset Fields");
         updateBtn.addActionListener(e -> doUpdate());
         resetBtn.addActionListener(e -> clearEdit());
@@ -199,7 +199,7 @@ public class UpdateBookPanel extends JPanel {
 
         String result = bookDAO.updateBook(b);
         if (result.isEmpty()) {
-            showStatus("✔  Book updated successfully!", true);
+            showStatus("Book updated successfully!", true);
             doSearch();
         } else {
             showStatus(result, false);

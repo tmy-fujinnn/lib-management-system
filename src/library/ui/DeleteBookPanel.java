@@ -41,7 +41,7 @@ public class DeleteBookPanel extends JPanel {
         JPanel p = new JPanel(new BorderLayout(10, 6));
         p.setBackground(Theme.BG_DARK);
 
-        JLabel heading = UIFactory.heading("🗑️  Delete Book");
+        JLabel heading = UIFactory.heading("Delete Book");
         heading.setBorder(BorderFactory.createEmptyBorder(0, 0, 6, 0));
 
         JPanel bar = new JPanel(new BorderLayout(8, 0));
@@ -90,11 +90,11 @@ public class DeleteBookPanel extends JPanel {
         statusLabel.setFont(Theme.FONT_SMALL);
         statusLabel.setForeground(Theme.DANGER);
 
-        JButton deleteBtn = UIFactory.dangerBtn("🗑️  Delete Selected Book");
+        JButton deleteBtn = UIFactory.dangerBtn("Delete Selected Book");
         deleteBtn.addActionListener(e -> doDelete());
 
         // Warning notice
-        JLabel warn = UIFactory.label("⚠  Deletion is permanent and cannot be undone.");
+        JLabel warn = UIFactory.label("Deletion is permanent and cannot be undone.");
         warn.setForeground(Theme.WARNING);
         warn.setFont(Theme.FONT_SMALL);
 
@@ -149,7 +149,7 @@ public class DeleteBookPanel extends JPanel {
             return;
         }
 
-        int id    = (int)    model.getValueAt(row, 0);
+        int id = (int)    model.getValueAt(row, 0);
         String title = (String) model.getValueAt(row, 2);
 
         int confirm = JOptionPane.showConfirmDialog(this,
@@ -170,7 +170,7 @@ public class DeleteBookPanel extends JPanel {
 
         String result = bookDAO.deleteBook(id);
         if (result.isEmpty()) {
-            statusLabel.setText("✔  \"" + title + "\" deleted successfully.");
+            statusLabel.setText("\"" + title + "\" deleted successfully.");
             statusLabel.setForeground(Theme.SUCCESS);
             loadAll();
         } else {

@@ -40,7 +40,7 @@ public class LoginFrame extends JFrame {
         setVisible(true);
     }
 
-    // ── HEADER ────────────────────────────────────────────────────────────────
+    // Header
     private JPanel buildHeader() {
         JPanel p = new JPanel(new GridBagLayout());
         p.setBackground(Theme.BG_DARK);
@@ -49,11 +49,11 @@ public class LoginFrame extends JFrame {
         JLabel icon = new JLabel("📚");
         icon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 40));
 
-        JLabel title = new JLabel("Library MS");
+        JLabel title = new JLabel("Welcome to HIRAYA!");
         title.setFont(Theme.FONT_TITLE);
         title.setForeground(Theme.ACCENT);
 
-        JLabel sub = new JLabel("Book Records & Management");
+        JLabel sub = new JLabel("Library Management and Knowledge Archiving System");
         sub.setFont(Theme.FONT_SMALL);
         sub.setForeground(Theme.TEXT_MUTED);
 
@@ -67,7 +67,7 @@ public class LoginFrame extends JFrame {
         return p;
     }
 
-    // ── TABS ─────────────────────────────────────────────────────────────────
+    // Tabs
     private JTabbedPane buildTabs() {
         tabs = new JTabbedPane();
         tabs.setFont(Theme.FONT_BTN);
@@ -79,7 +79,7 @@ public class LoginFrame extends JFrame {
         return tabs;
     }
 
-    // ── LOGIN PANEL ───────────────────────────────────────────────────────────
+    // Login Panel
     private JPanel buildLoginPanel() {
         JPanel p = new JPanel(new GridBagLayout());
         p.setBackground(Theme.BG_PANEL);
@@ -117,16 +117,16 @@ public class LoginFrame extends JFrame {
         return p;
     }
 
-    // ── REGISTER PANEL ────────────────────────────────────────────────────────
+    // Register Panel
     private JPanel buildRegisterPanel() {
         JPanel p = new JPanel(new GridBagLayout());
         p.setBackground(Theme.BG_PANEL);
         p.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
-        regUserField    = UIFactory.textField(20);
-        regPassField    = UIFactory.passwordField(20);
+        regUserField = UIFactory.textField(20);
+        regPassField = UIFactory.passwordField(20);
         regConfirmField = UIFactory.passwordField(20);
-        JButton regBtn  = UIFactory.successBtn("Create Account");
+        JButton regBtn = UIFactory.successBtn("Create Account");
 
         regBtn.addActionListener(e -> doRegister());
 
@@ -164,7 +164,7 @@ public class LoginFrame extends JFrame {
         return p;
     }
 
-    // ── ACTIONS ───────────────────────────────────────────────────────────────
+    // Actions
     private void doLogin() {
         String username = loginUserField.getText().trim();
         String password = new String(loginPassField.getPassword());

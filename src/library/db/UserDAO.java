@@ -8,7 +8,7 @@ import java.sql.*;
 
 public class UserDAO {
 
-    /** Authenticate. Returns User on success, null on failure. */
+    // Returns User on success, null on failure.
     public User login(String username, String password) throws SQLException {
         String sql = "SELECT id, username, role FROM users WHERE username = ? AND password = SHA2(?, 256)";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -23,7 +23,7 @@ public class UserDAO {
         return null;
     }
 
-    /** Register a new regular user. Returns error message or empty string. */
+    // Register a new regular user. Returns error message or empty string.
     public String register(String username, String password) {
         String err = Validator.validateUsername(username);
         if (!err.isEmpty()) return err;

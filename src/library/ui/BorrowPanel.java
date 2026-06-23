@@ -22,14 +22,14 @@ public class BorrowPanel extends JPanel {
 
     // Borrow section
     private JTextField bookSearchField;
-    private JTable     bookTable;
+    private JTable bookTable;
     private DefaultTableModel bookModel;
-    private JSpinner   dueDaysSpinner;
+    private JSpinner dueDaysSpinner;
 
     // Records section
-    private JTable     recordTable;
+    private JTable recordTable;
     private DefaultTableModel recordModel;
-    private JLabel     statusLabel;
+    private JLabel statusLabel;
 
     private static final String[] BOOK_COLS   = {"ID", "Title", "Author", "Genre", "Available"};
     private static final String[] RECORD_COLS = {"Rec. ID", "Book Title", "Borrower", "Borrowed", "Due Date", "Returned", "Status"};
@@ -53,7 +53,7 @@ public class BorrowPanel extends JPanel {
         loadRecords();
     }
 
-    // ── TOP: search books + borrow ────────────────────────────────────────────
+    // Search Books and Borrow
     private JPanel buildBorrowSection() {
         JPanel p = new JPanel(new BorderLayout(8, 8));
         p.setBackground(Theme.BG_DARK);
@@ -62,7 +62,7 @@ public class BorrowPanel extends JPanel {
         JPanel bar = new JPanel(new BorderLayout(8, 4));
         bar.setBackground(Theme.BG_DARK);
 
-        JLabel heading = UIFactory.heading("📚  Borrow a Book");
+        JLabel heading = UIFactory.heading("Borrow a Book");
         bookSearchField = UIFactory.textField(24);
         JButton searchBtn = UIFactory.primaryBtn("Search");
         JButton showAllBtn = UIFactory.neutralBtn("Show All");
@@ -102,7 +102,7 @@ public class BorrowPanel extends JPanel {
 
         p.add(UIFactory.scrollPane(bookTable), BorderLayout.CENTER);
 
-        JButton borrowBtn = UIFactory.successBtn("🔖  Borrow Selected Book");
+        JButton borrowBtn = UIFactory.successBtn("Borrow Selected Book");
         borrowBtn.addActionListener(e -> doBorrow());
         p.add(borrowBtn, BorderLayout.SOUTH);
 
@@ -110,13 +110,13 @@ public class BorrowPanel extends JPanel {
         return p;
     }
 
-    // ── BOTTOM: borrow records ────────────────────────────────────────────────
+    // Borrow Records Display
     private JPanel buildRecordsSection() {
         JPanel p = new JPanel(new BorderLayout(8, 8));
         p.setBackground(Theme.BG_DARK);
 
         JLabel heading = UIFactory.heading(
-            user.isAdmin() ? "📋  All Borrow Records" : "📋  My Borrow Records");
+            user.isAdmin() ? "All Borrow Records" : "My Borrow Records");
         p.add(heading, BorderLayout.NORTH);
 
         recordModel = new DefaultTableModel(RECORD_COLS, 0) {
@@ -135,10 +135,10 @@ public class BorrowPanel extends JPanel {
                     String status = v == null ? "" : v.toString();
                     if (!sel) {
                         switch (status) {
-                            case "borrowed":  setForeground(Theme.ACCENT);   break;
-                            case "returned":  setForeground(Theme.SUCCESS);  break;
-                            case "overdue":   setForeground(Theme.DANGER);   break;
-                            default:          setForeground(Theme.TEXT_MUTED);
+                            case "borrowed": setForeground(Theme.ACCENT);   break;
+                            case "returned": setForeground(Theme.SUCCESS);  break;
+                            case "overdue": setForeground(Theme.DANGER);   break;
+                            default: setForeground(Theme.TEXT_MUTED);
                         }
                     }
                     setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
@@ -160,8 +160,8 @@ public class BorrowPanel extends JPanel {
 
         JPanel btnRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         btnRow.setBackground(Theme.BG_DARK);
-        JButton returnBtn  = UIFactory.warningBtn("↩  Return Selected Book");
-        JButton refreshBtn = UIFactory.primaryBtn("↻ Refresh");
+        JButton returnBtn  = UIFactory.warningBtn("Return Selected Book");
+        JButton refreshBtn = UIFactory.primaryBtn("Refresh");
         returnBtn.addActionListener(e  -> doReturn());
         refreshBtn.addActionListener(e -> { loadRecords(); loadAllBooks(); });
         btnRow.add(refreshBtn);
@@ -174,7 +174,7 @@ public class BorrowPanel extends JPanel {
         return p;
     }
 
-    // ── DATA LOADERS ──────────────────────────────────────────────────────────
+    // Data loaders
     private void loadAllBooks() {
         bookModel.setRowCount(0);
         try {
@@ -221,24 +221,24 @@ public class BorrowPanel extends JPanel {
         }
     }
 
-    // ── ACTIONS ───────────────────────────────────────────────────────────────
+    // Actions
     private void doBorrow() {
         int row = bookTable.getSelectedRow();
         if (row < 0) {
             JOptionPane.showMessageDialog(this, "Select a book to borrow.", "No Selection", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int    bookId    = (int)    bookModel.getValueAt(row, 0);
+        int bookId = (int) bookModel.getValueAt(row, 0);
         String bookTitle = (String) bookModel.getValueAt(row, 1);
-        int    available = (int)    bookModel.getValueAt(row, 4);
+        int available = (int) bookModel.getValueAt(row, 4);
 
         if (available < 1) {
             showStatus("No copies of \"" + bookTitle + "\" are currently available.", false);
             return;
         }
 
-        int days    = (int) dueDaysSpinner.getValue();
-        Date due    = Date.valueOf(LocalDate.now().plusDays(days));
+        int days = (int) dueDaysSpinner.getValue();
+        Date due = Date.valueOf(LocalDate.now().plusDays(days));
 
         int confirm = JOptionPane.showConfirmDialog(this,
             "<html>Borrow <b>" + bookTitle + "</b>?<br>Due date: <b>" + due + "</b></html>",
@@ -247,7 +247,7 @@ public class BorrowPanel extends JPanel {
 
         String result = borrowDAO.borrowBook(bookId, user.getUsername(), due);
         if (result.isEmpty()) {
-            showStatus("✔  \"" + bookTitle + "\" borrowed. Due: " + due, true);
+            showStatus("\"" + bookTitle + "\" borrowed. Due: " + due, true);
             loadAllBooks();
             loadRecords();
         } else {
@@ -285,7 +285,7 @@ public class BorrowPanel extends JPanel {
 
         String result = borrowDAO.returnBook(recId);
         if (result.isEmpty()) {
-            showStatus("✔  \"" + title + "\" returned successfully.", true);
+            showStatus(" \"" + title + "\" returned successfully.", true);
             loadAllBooks();
             loadRecords();
         } else {
