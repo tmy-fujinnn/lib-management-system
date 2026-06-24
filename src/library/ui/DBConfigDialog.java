@@ -51,12 +51,12 @@ public class DBConfigDialog extends JDialog {
         p.add(icon, gc);
 
         gc.gridy = 1; gc.insets = new Insets(6, 0, 2, 0);
-        JLabel title = UIFactory.heading("MySQL Connection Setup");
+        JLabel title = SetUIClass.heading("MySQL Connection Setup");
         title.setForeground(Theme.ACCENT);
         p.add(title, gc);
 
         gc.gridy = 2;
-        JLabel sub = UIFactory.label("Enter your database credentials below");
+        JLabel sub = SetUIClass.label("Enter your database credentials below");
         p.add(sub, gc);
         return p;
     }
@@ -66,17 +66,17 @@ public class DBConfigDialog extends JDialog {
         outer.setBackground(Theme.BG_DARK);
         outer.setBorder(BorderFactory.createEmptyBorder(0, 24, 0, 24));
 
-        JPanel card = UIFactory.card();
+        JPanel card = SetUIClass.card();
         card.setLayout(new GridBagLayout());
 
         // Load saved config if it exists
         Properties saved = loadConfig();
 
-        hostField = UIFactory.textField(16);
-        portField = UIFactory.textField(6);
-        dbField   = UIFactory.textField(16);
-        userField = UIFactory.textField(16);
-        passField = UIFactory.passwordField(16);
+        hostField = SetUIClass.textField(16);
+        portField = SetUIClass.textField(6);
+        dbField   = SetUIClass.textField(16);
+        userField = SetUIClass.textField(16);
+        passField = SetUIClass.passwordField(16);
 
         // Pre-fill from saved config or sensible defaults
         hostField.setText(saved.getProperty("db.host", "localhost"));
@@ -90,9 +90,9 @@ public class DBConfigDialog extends JDialog {
         gc.anchor  = GridBagConstraints.WEST;
 
         // Host + Port on same row
-        gc.gridy = 0; gc.gridx = 0; gc.weightx = 0; card.add(UIFactory.label("Host"), gc);
+        gc.gridy = 0; gc.gridx = 0; gc.weightx = 0; card.add(SetUIClass.label("Host"), gc);
         gc.gridx = 1; gc.weightx = 2; card.add(hostField, gc);
-        gc.gridx = 2; gc.weightx = 0; card.add(UIFactory.label("Port"), gc);
+        gc.gridx = 2; gc.weightx = 0; card.add(SetUIClass.label("Port"), gc);
         gc.gridx = 3; gc.weightx = 0.5; card.add(portField, gc);
 
         // Database name
@@ -116,7 +116,7 @@ public class DBConfigDialog extends JDialog {
         card.add(rememberBox, gc);
 
         // Connect button
-        JButton connectBtn = UIFactory.successBtn("Connect to Database");
+        JButton connectBtn = SetUIClass.successBtn("Connect to Database");
         connectBtn.setPreferredSize(new Dimension(220, 38));
         gc.gridy = 5; gc.insets = new Insets(10, 8, 6, 8);
         card.add(connectBtn, gc);
@@ -144,7 +144,7 @@ public class DBConfigDialog extends JDialog {
     private void addFormRow(JPanel card, GridBagConstraints gc, int row, String labelText, JComponent field) {
         gc.gridy = row; gc.gridwidth = 1;
         gc.gridx = 0; gc.weightx = 0; gc.insets = new Insets(7, 8, 7, 8);
-        card.add(UIFactory.label(labelText), gc);
+        card.add(SetUIClass.label(labelText), gc);
         gc.gridx = 1; gc.gridwidth = 3; gc.weightx = 1;
         card.add(field, gc);
         gc.gridwidth = 1;

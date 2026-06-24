@@ -1,6 +1,6 @@
 package library.ui;
 
-import library.db.BookDAO;
+import library.db.BookToDB;
 import library.model.Book;
 import library.model.User;
 
@@ -12,7 +12,7 @@ import java.util.List;
 
 public class DeleteBookPanel extends JPanel {
 
-    private final BookDAO bookDAO = new BookDAO();
+    private final BookToDB bookDAO = new BookToDB();
     private final User user;
 
     private JTextField searchField;
@@ -41,14 +41,14 @@ public class DeleteBookPanel extends JPanel {
         JPanel p = new JPanel(new BorderLayout(10, 6));
         p.setBackground(Theme.BG_DARK);
 
-        JLabel heading = UIFactory.heading("Delete Book");
+        JLabel heading = SetUIClass.heading("Delete Book");
         heading.setBorder(BorderFactory.createEmptyBorder(0, 0, 6, 0));
 
         JPanel bar = new JPanel(new BorderLayout(8, 0));
         bar.setBackground(Theme.BG_DARK);
-        searchField = UIFactory.textField(25);
-        JButton searchBtn = UIFactory.primaryBtn("Search");
-        JButton showAllBtn = UIFactory.neutralBtn("Show All");
+        searchField = SetUIClass.textField(25);
+        JButton searchBtn = SetUIClass.primaryBtn("Search");
+        JButton showAllBtn = SetUIClass.neutralBtn("Show All");
         searchBtn.addActionListener(e -> doSearch());
         showAllBtn.addActionListener(e -> { searchField.setText(""); loadAll(); });
         searchField.addActionListener(e -> doSearch());
@@ -71,14 +71,14 @@ public class DeleteBookPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         table = new JTable(model);
-        UIFactory.styleTable(table);
+        SetUIClass.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         int[] widths = {40, 130, 220, 140, 90, 55, 90, 80};
         for (int i = 0; i < widths.length; i++)
             table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
 
-        return UIFactory.scrollPane(table);
+        return SetUIClass.scrollPane(table);
     }
 
     private JPanel buildBottom() {
@@ -90,11 +90,11 @@ public class DeleteBookPanel extends JPanel {
         statusLabel.setFont(Theme.FONT_SMALL);
         statusLabel.setForeground(Theme.DANGER);
 
-        JButton deleteBtn = UIFactory.dangerBtn("Delete Selected Book");
+        JButton deleteBtn = SetUIClass.dangerBtn("Delete Selected Book");
         deleteBtn.addActionListener(e -> doDelete());
 
         // Warning notice
-        JLabel warn = UIFactory.label("Deletion is permanent and cannot be undone.");
+        JLabel warn = SetUIClass.label("Deletion is permanent and cannot be undone.");
         warn.setForeground(Theme.WARNING);
         warn.setFont(Theme.FONT_SMALL);
 

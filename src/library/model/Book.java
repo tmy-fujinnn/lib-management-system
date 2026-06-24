@@ -1,6 +1,6 @@
 package library.model;
 
-public class Book extends BaseEntity { // extend BaseEntity
+public class Book extends BaseModel { // extend BaseEntity
 
     // inherits from BaseEntity
     private String isbn;

@@ -7,7 +7,7 @@ import javax.swing.text.JTextComponent;
 import java.awt.*;
 import java.awt.event.*;
 
-public class UIFactory {
+public class SetUIClass {
 
     // labels
     public static JLabel heading(String text) {

@@ -6,7 +6,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BorrowDAO {
+public class BorrowToDB {
 
      // Borrow a book for a user. Decrements available copies.
      // Returns empty string on success, error message on failure.

@@ -1,6 +1,6 @@
 package library.ui;
 
-import library.db.BookDAO;
+import library.db.BookToDB;
 import library.model.Book;
 import library.model.User;
 import library.util.Validator;
@@ -14,7 +14,7 @@ import java.util.List;
 
 public class UpdateBookPanel extends JPanel {
 
-    private final BookDAO bookDAO = new BookDAO();
+    private final BookToDB bookDAO = new BookToDB();
     private final User user;
 
     // Search section
@@ -54,11 +54,11 @@ public class UpdateBookPanel extends JPanel {
 
         JPanel bar = new JPanel(new BorderLayout(8, 0));
         bar.setBackground(Theme.BG_DARK);
-        searchField = UIFactory.textField(20);
-        JButton btn = UIFactory.primaryBtn("Search");
+        searchField = SetUIClass.textField(20);
+        JButton btn = SetUIClass.primaryBtn("Search");
         btn.addActionListener(e -> doSearch());
         searchField.addActionListener(e -> doSearch());
-        bar.add(UIFactory.heading("1. Find the book to update"), BorderLayout.NORTH);
+        bar.add(SetUIClass.heading("1. Find the book to update"), BorderLayout.NORTH);
         bar.add(searchField, BorderLayout.CENTER);
         bar.add(btn, BorderLayout.EAST);
         p.add(bar, BorderLayout.NORTH);
@@ -67,13 +67,13 @@ public class UpdateBookPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         searchTable = new JTable(searchModel);
-        UIFactory.styleTable(searchTable);
+        SetUIClass.styleTable(searchTable);
         searchTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        JButton selectBtn = UIFactory.warningBtn("Load selected book into editor ↓");
+        JButton selectBtn = SetUIClass.warningBtn("Load selected book into editor ↓");
         selectBtn.addActionListener(e -> loadSelectedBook());
 
-        p.add(UIFactory.scrollPane(searchTable), BorderLayout.CENTER);
+        p.add(SetUIClass.scrollPane(searchTable), BorderLayout.CENTER);
         p.add(selectBtn, BorderLayout.SOUTH);
         return p;
     }
@@ -83,7 +83,7 @@ public class UpdateBookPanel extends JPanel {
         JPanel outer = new JPanel(new BorderLayout());
         outer.setBackground(Theme.BG_DARK);
 
-        editCard = UIFactory.card();
+        editCard = SetUIClass.card();
         editCard.setLayout(new GridBagLayout());
 
         GridBagConstraints gc = new GridBagConstraints();
@@ -91,16 +91,16 @@ public class UpdateBookPanel extends JPanel {
         gc.fill   = GridBagConstraints.HORIZONTAL;
         gc.anchor = GridBagConstraints.WEST;
 
-        isbnField = UIFactory.textField(20);
-        titleField = UIFactory.textField(20);
-        authorField = UIFactory.textField(20);
-        genreField = UIFactory.textField(20);
-        publisherField = UIFactory.textField(20);
-        yearField = UIFactory.textField(8);
-        totalField = UIFactory.textField(8);
-        availField = UIFactory.textField(8);
+        isbnField = SetUIClass.textField(20);
+        titleField = SetUIClass.textField(20);
+        authorField = SetUIClass.textField(20);
+        genreField = SetUIClass.textField(20);
+        publisherField = SetUIClass.textField(20);
+        yearField = SetUIClass.textField(8);
+        totalField = SetUIClass.textField(8);
+        availField = SetUIClass.textField(8);
 
-        JLabel heading = UIFactory.heading("2. Edit book details");
+        JLabel heading = SetUIClass.heading("2. Edit book details");
         gc.gridx = 0; gc.gridy = 0; gc.gridwidth = 4;
         gc.insets = new Insets(4, 8, 14, 8);
         editCard.add(heading, gc);
@@ -112,8 +112,8 @@ public class UpdateBookPanel extends JPanel {
         addRow(editCard, gc, 3, "Publisher", publisherField,"Year *", yearField);
         addRow(editCard, gc, 4, "Total Copies *", totalField,"Available Copies *", availField);
 
-        JButton updateBtn = UIFactory.successBtn("Save Changes");
-        JButton resetBtn  = UIFactory.neutralBtn("Reset Fields");
+        JButton updateBtn = SetUIClass.successBtn("Save Changes");
+        JButton resetBtn  = SetUIClass.neutralBtn("Reset Fields");
         updateBtn.addActionListener(e -> doUpdate());
         resetBtn.addActionListener(e -> clearEdit());
 
@@ -137,9 +137,9 @@ public class UpdateBookPanel extends JPanel {
     private void addRow(JPanel p, GridBagConstraints gc,
                         int row, String l1, JComponent f1, String l2, JComponent f2) {
         gc.gridy = row; gc.gridwidth = 1;
-        gc.gridx = 0; gc.weightx = 0; p.add(UIFactory.label(l1), gc);
+        gc.gridx = 0; gc.weightx = 0; p.add(SetUIClass.label(l1), gc);
         gc.gridx = 1; gc.weightx = 1; p.add(f1, gc);
-        gc.gridx = 2; gc.weightx = 0; p.add(UIFactory.label(l2), gc);
+        gc.gridx = 2; gc.weightx = 0; p.add(SetUIClass.label(l2), gc);
         gc.gridx = 3; gc.weightx = 1; p.add(f2, gc);
     }
 

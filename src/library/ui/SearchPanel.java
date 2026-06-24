@@ -1,6 +1,6 @@
 package library.ui;
 
-import library.db.BookDAO;
+import library.db.BookToDB;
 import library.model.Book;
 import library.model.User;
 
@@ -12,7 +12,7 @@ import java.util.List;
 
 public class SearchPanel extends JPanel {
 
-    private final BookDAO bookDAO = new BookDAO();
+    private final BookToDB bookDAO = new BookToDB();
     private final User user;
 
     private JTextField searchField;
@@ -37,10 +37,10 @@ public class SearchPanel extends JPanel {
     }
 
     private JPanel buildSearchBar() {
-        searchField = UIFactory.textField(30);
+        searchField = SetUIClass.textField(30);
 
-        JButton searchBtn = UIFactory.primaryBtn("Search");
-        JButton clearBtn  = UIFactory.neutralBtn("Clear");
+        JButton searchBtn = SetUIClass.primaryBtn("Search");
+        JButton clearBtn  = SetUIClass.neutralBtn("Clear");
 
         searchBtn.addActionListener(e -> doSearch());
         searchField.addActionListener(e -> doSearch());
@@ -56,12 +56,12 @@ public class SearchPanel extends JPanel {
         bar.add(searchField, BorderLayout.CENTER);
         bar.add(btnPanel,    BorderLayout.EAST);
 
-        resultLabel = UIFactory.label(" ");
+        resultLabel = SetUIClass.label(" ");
         resultLabel.setFont(Theme.FONT_SMALL);
 
         JPanel wrapper = new JPanel(new BorderLayout(0, 8));
         wrapper.setBackground(Theme.BG_DARK);
-        wrapper.add(UIFactory.heading("Search Books"), BorderLayout.NORTH);
+        wrapper.add(SetUIClass.heading("Search Books"), BorderLayout.NORTH);
         wrapper.add(bar,         BorderLayout.CENTER);
         wrapper.add(resultLabel, BorderLayout.SOUTH);
         return wrapper;
@@ -72,13 +72,13 @@ public class SearchPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         table = new JTable(model);
-        UIFactory.styleTable(table);
+        SetUIClass.styleTable(table);
 
         int[] widths = {40, 130, 210, 140, 90, 130, 55, 60, 70};
         for (int i = 0; i < widths.length; i++)
             table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
 
-        return UIFactory.scrollPane(table);
+        return SetUIClass.scrollPane(table);
     }
 
     private void loadAll() {

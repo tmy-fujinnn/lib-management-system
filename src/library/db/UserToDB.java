@@ -6,7 +6,7 @@ import library.util.Validator;
 
 import java.sql.*;
 
-public class UserDAO {
+public class UserToDB {
 
     // Returns User on success, null on failure.
     public User login(String username, String password) throws SQLException {

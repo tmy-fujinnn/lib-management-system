@@ -1,17 +1,17 @@
 package library.model;
 
-public abstract class BaseEntity {
+public abstract class BaseModel {
 
     // Encapsulated field — private, only accessible via getter/setter
     private int id;
 
     // Default constructor
-    public BaseEntity() {
+    public BaseModel() {
         this.id = 0;
     }
 
     // Parameterized constructor 
-    public BaseEntity(int id) {
+    public BaseModel(int id) {
         this.id = id;
     }
 

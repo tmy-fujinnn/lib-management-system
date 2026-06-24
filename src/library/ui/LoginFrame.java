@@ -1,6 +1,6 @@
 package library.ui;
 
-import library.db.UserDAO;
+import library.db.UserToDB;
 import library.model.User;
 import library.util.Validator;
 
@@ -11,7 +11,7 @@ import java.sql.SQLException;
 
 public class LoginFrame extends JFrame {
 
-    private final UserDAO userDAO = new UserDAO();
+    private final UserToDB userDAO = new UserToDB();
 
     // Login components
     private JTextField     loginUserField;
@@ -85,9 +85,9 @@ public class LoginFrame extends JFrame {
         p.setBackground(Theme.BG_PANEL);
         p.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
-        loginUserField = UIFactory.textField(20);
-        loginPassField = UIFactory.passwordField(20);
-        JButton loginBtn = UIFactory.primaryBtn("Login");
+        loginUserField = SetUIClass.textField(20);
+        loginPassField = SetUIClass.passwordField(20);
+        JButton loginBtn = SetUIClass.primaryBtn("Login");
 
         loginBtn.addActionListener(e -> doLogin());
         loginPassField.addActionListener(e -> doLogin());
@@ -97,18 +97,18 @@ public class LoginFrame extends JFrame {
         gc.insets = new Insets(6, 0, 6, 0);
 
         gc.gridy = 0; gc.gridx = 0;
-        p.add(UIFactory.label("Username"), gc);
+        p.add(SetUIClass.label("Username"), gc);
         gc.gridy = 1;
         p.add(loginUserField, gc);
         gc.gridy = 2;
-        p.add(UIFactory.label("Password"), gc);
+        p.add(SetUIClass.label("Password"), gc);
         gc.gridy = 3;
         p.add(loginPassField, gc);
         gc.gridy = 4;
         gc.insets = new Insets(16, 0, 6, 0);
         p.add(loginBtn, gc);
 
-        JLabel hint = UIFactory.label("Default admin: admin / Admin@123");
+        JLabel hint = SetUIClass.label("Default admin: admin / Admin@123");
         hint.setFont(Theme.FONT_SMALL);
         gc.gridy = 5;
         gc.insets = new Insets(8, 0, 0, 0);
@@ -123,10 +123,10 @@ public class LoginFrame extends JFrame {
         p.setBackground(Theme.BG_PANEL);
         p.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
-        regUserField = UIFactory.textField(20);
-        regPassField = UIFactory.passwordField(20);
-        regConfirmField = UIFactory.passwordField(20);
-        JButton regBtn = UIFactory.successBtn("Create Account");
+        regUserField = SetUIClass.textField(20);
+        regPassField = SetUIClass.passwordField(20);
+        regConfirmField = SetUIClass.passwordField(20);
+        JButton regBtn = SetUIClass.successBtn("Create Account");
 
         regBtn.addActionListener(e -> doRegister());
 
@@ -136,15 +136,15 @@ public class LoginFrame extends JFrame {
 
         int row = 0;
         gc.gridy = row++;
-        p.add(UIFactory.label("Choose a Username"), gc);
+        p.add(SetUIClass.label("Choose a Username"), gc);
         gc.gridy = row++;
         p.add(regUserField, gc);
         gc.gridy = row++;
-        p.add(UIFactory.label("Password (min 6 chars)"), gc);
+        p.add(SetUIClass.label("Password (min 6 chars)"), gc);
         gc.gridy = row++;
         p.add(regPassField, gc);
         gc.gridy = row++;
-        p.add(UIFactory.label("Confirm Password"), gc);
+        p.add(SetUIClass.label("Confirm Password"), gc);
         gc.gridy = row++;
         p.add(regConfirmField, gc);
         gc.gridy = row;
@@ -157,7 +157,7 @@ public class LoginFrame extends JFrame {
     private JPanel buildFooter() {
         JPanel p = new JPanel();
         p.setBackground(Theme.BG_DARK);
-        JLabel l = UIFactory.label("Library Management System v1.0");
+        JLabel l = SetUIClass.label("Library Management System v1.0");
         l.setFont(Theme.FONT_SMALL);
         p.add(l);
         p.setBorder(BorderFactory.createEmptyBorder(0, 0, 12, 0));

@@ -9,7 +9,7 @@ import java.util.List;
 // Data Access Object for Book entities.
 // Implements CRUDRepository demonstrating Abstraction and Polymorphism.
 
-public class BookDAO implements CRUDRepository<Book> {
+public class BookToDB implements BookOperations<Book> {
 
     // ADD 
     public String addBook(Book book) {

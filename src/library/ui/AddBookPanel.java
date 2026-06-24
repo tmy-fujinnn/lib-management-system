@@ -1,6 +1,6 @@
 package library.ui;
 
-import library.db.BookDAO;
+import library.db.BookToDB;
 import library.model.Book;
 import library.model.User;
 import library.util.Validator;
@@ -11,7 +11,7 @@ import java.awt.*;
 
 public class AddBookPanel extends JPanel {
 
-    private final BookDAO bookDAO = new BookDAO();
+    private final BookToDB bookDAO = new BookToDB();
     private final User user;
 
     private JTextField isbnField, titleField, authorField, genreField,
@@ -31,7 +31,7 @@ public class AddBookPanel extends JPanel {
         JPanel outer = new JPanel(new GridBagLayout());
         outer.setBackground(Theme.BG_DARK);
 
-        JPanel card = UIFactory.card();
+        JPanel card = SetUIClass.card();
         card.setLayout(new GridBagLayout());
 
         GridBagConstraints gc = new GridBagConstraints();
@@ -39,17 +39,17 @@ public class AddBookPanel extends JPanel {
         gc.fill = GridBagConstraints.HORIZONTAL;
         gc.anchor = GridBagConstraints.WEST;
 
-        isbnField = UIFactory.textField(25);
-        titleField = UIFactory.textField(25);
-        authorField = UIFactory.textField(25);
-        genreField = UIFactory.textField(25);
-        publisherField = UIFactory.textField(25);
-        yearField = UIFactory.textField(8);
-        copiesField = UIFactory.textField(8);
+        isbnField = SetUIClass.textField(25);
+        titleField = SetUIClass.textField(25);
+        authorField = SetUIClass.textField(25);
+        genreField = SetUIClass.textField(25);
+        publisherField = SetUIClass.textField(25);
+        yearField = SetUIClass.textField(8);
+        copiesField = SetUIClass.textField(8);
         copiesField.setText("1");
 
         // Heading
-        JLabel heading = UIFactory.heading("Add New Book");
+        JLabel heading = SetUIClass.heading("Add New Book");
         gc.gridx = 0; gc.gridy = 0; gc.gridwidth = 4;
         gc.insets = new Insets(4, 8, 16, 8);
         card.add(heading, gc);
@@ -64,13 +64,13 @@ public class AddBookPanel extends JPanel {
         addRow(card, gc, 3, "Publisher", publisherField, "Year Published *", yearField);
         // Row 4: Copies
         gc.gridx = 0; gc.gridy = 4;
-        card.add(UIFactory.label("Total Copies *"), gc);
+        card.add(SetUIClass.label("Total Copies *"), gc);
         gc.gridx = 1;
         card.add(copiesField, gc);
 
         // Buttons
-        JButton saveBtn  = UIFactory.successBtn("Save Book");
-        JButton clearBtn = UIFactory.neutralBtn("Clear");
+        JButton saveBtn  = SetUIClass.successBtn("Save Book");
+        JButton clearBtn = SetUIClass.neutralBtn("Clear");
 
         saveBtn.addActionListener(e  -> doSave());
         clearBtn.addActionListener(e -> clearFields());
@@ -99,9 +99,9 @@ public class AddBookPanel extends JPanel {
         gc.gridy = row;
         gc.gridwidth = 1;
         gc.weightx = 0;
-        gc.gridx = 0; card.add(UIFactory.label(l1), gc);
+        gc.gridx = 0; card.add(SetUIClass.label(l1), gc);
         gc.gridx = 1; gc.weightx = 1; card.add(f1, gc);
-        gc.gridx = 2; gc.weightx = 0; card.add(UIFactory.label(l2), gc);
+        gc.gridx = 2; gc.weightx = 0; card.add(SetUIClass.label(l2), gc);
         gc.gridx = 3; gc.weightx = 1; card.add(f2, gc);
     }
 

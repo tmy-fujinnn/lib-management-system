@@ -2,7 +2,7 @@ package library.model;
 
 import java.sql.Date;
 
-public class BorrowRecord extends BaseEntity {      
+public class BorrowRecord extends BaseModel {      
 
     private int    bookId;
     private String bookTitle;

@@ -1,7 +1,7 @@
 package library.ui;
 
-import library.db.BookDAO;
-import library.db.BorrowDAO;
+import library.db.BookToDB;
+import library.db.BorrowToDB;
 import library.model.Book;
 import library.model.BorrowRecord;
 import library.model.User;
@@ -16,8 +16,8 @@ import java.util.List;
 
 public class BorrowPanel extends JPanel {
 
-    private final BorrowDAO borrowDAO = new BorrowDAO();
-    private final BookDAO   bookDAO   = new BookDAO();
+    private final BorrowToDB borrowDAO = new BorrowToDB();
+    private final BookToDB   bookDAO   = new BookToDB();
     private final User user;
 
     // Borrow section
@@ -62,10 +62,10 @@ public class BorrowPanel extends JPanel {
         JPanel bar = new JPanel(new BorderLayout(8, 4));
         bar.setBackground(Theme.BG_DARK);
 
-        JLabel heading = UIFactory.heading("Borrow a Book");
-        bookSearchField = UIFactory.textField(24);
-        JButton searchBtn = UIFactory.primaryBtn("Search");
-        JButton showAllBtn = UIFactory.neutralBtn("Show All");
+        JLabel heading = SetUIClass.heading("Borrow a Book");
+        bookSearchField = SetUIClass.textField(24);
+        JButton searchBtn = SetUIClass.primaryBtn("Search");
+        JButton showAllBtn = SetUIClass.neutralBtn("Show All");
 
         searchBtn.addActionListener(e  -> searchBooks());
         showAllBtn.addActionListener(e -> loadAllBooks());
@@ -78,7 +78,7 @@ public class BorrowPanel extends JPanel {
         controls.add(showAllBtn);
 
         // Due days spinner
-        JLabel dueLabel = UIFactory.label("  Loan period (days):");
+        JLabel dueLabel = SetUIClass.label("  Loan period (days):");
         SpinnerNumberModel spinModel = new SpinnerNumberModel(14, 1, 90, 1);
         dueDaysSpinner = new JSpinner(spinModel);
         dueDaysSpinner.setFont(Theme.FONT_BODY);
@@ -95,14 +95,14 @@ public class BorrowPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         bookTable = new JTable(bookModel);
-        UIFactory.styleTable(bookTable);
+        SetUIClass.styleTable(bookTable);
         bookTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         int[] bw = {40, 240, 150, 100, 70};
         for (int i = 0; i < bw.length; i++) bookTable.getColumnModel().getColumn(i).setPreferredWidth(bw[i]);
 
-        p.add(UIFactory.scrollPane(bookTable), BorderLayout.CENTER);
+        p.add(SetUIClass.scrollPane(bookTable), BorderLayout.CENTER);
 
-        JButton borrowBtn = UIFactory.successBtn("Borrow Selected Book");
+        JButton borrowBtn = SetUIClass.successBtn("Borrow Selected Book");
         borrowBtn.addActionListener(e -> doBorrow());
         p.add(borrowBtn, BorderLayout.SOUTH);
 
@@ -115,7 +115,7 @@ public class BorrowPanel extends JPanel {
         JPanel p = new JPanel(new BorderLayout(8, 8));
         p.setBackground(Theme.BG_DARK);
 
-        JLabel heading = UIFactory.heading(
+        JLabel heading = SetUIClass.heading(
             user.isAdmin() ? "All Borrow Records" : "My Borrow Records");
         p.add(heading, BorderLayout.NORTH);
 
@@ -123,7 +123,7 @@ public class BorrowPanel extends JPanel {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         recordTable = new JTable(recordModel);
-        UIFactory.styleTable(recordTable);
+        SetUIClass.styleTable(recordTable);
         recordTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         // Colour-code status column
@@ -149,19 +149,19 @@ public class BorrowPanel extends JPanel {
         int[] rw = {65, 230, 100, 90, 90, 90, 80};
         for (int i = 0; i < rw.length; i++) recordTable.getColumnModel().getColumn(i).setPreferredWidth(rw[i]);
 
-        p.add(UIFactory.scrollPane(recordTable), BorderLayout.CENTER);
+        p.add(SetUIClass.scrollPane(recordTable), BorderLayout.CENTER);
 
         // Bottom bar
         JPanel bottom = new JPanel(new BorderLayout(10, 0));
         bottom.setBackground(Theme.BG_DARK);
 
-        statusLabel = UIFactory.label(" ");
+        statusLabel = SetUIClass.label(" ");
         statusLabel.setFont(Theme.FONT_SMALL);
 
         JPanel btnRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         btnRow.setBackground(Theme.BG_DARK);
-        JButton returnBtn  = UIFactory.warningBtn("Return Selected Book");
-        JButton refreshBtn = UIFactory.primaryBtn("Refresh");
+        JButton returnBtn  = SetUIClass.warningBtn("Return Selected Book");
+        JButton refreshBtn = SetUIClass.primaryBtn("Refresh");
         returnBtn.addActionListener(e  -> doReturn());
         refreshBtn.addActionListener(e -> { loadRecords(); loadAllBooks(); });
         btnRow.add(refreshBtn);

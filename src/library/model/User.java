@@ -1,6 +1,6 @@
 package library.model;
 
-public class User extends BaseEntity {         
+public class User extends BaseModel {         
 
     private String username;
     private String role;

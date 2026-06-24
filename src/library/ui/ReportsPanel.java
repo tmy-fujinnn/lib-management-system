@@ -1,6 +1,6 @@
 package library.ui;
 
-import library.db.BookDAO;
+import library.db.BookToDB;
 import library.model.User;
 
 import javax.swing.*;
@@ -13,7 +13,7 @@ import java.util.Date;
 
 public class ReportsPanel extends JPanel {
 
-    private final BookDAO bookDAO = new BookDAO();
+    private final BookToDB bookDAO = new BookToDB();
     private final User user;
 
     public ReportsPanel(User user) {
@@ -29,8 +29,8 @@ public class ReportsPanel extends JPanel {
     private JPanel buildHeader() {
         JPanel p = new JPanel(new BorderLayout());
         p.setBackground(Theme.BG_DARK);
-        JLabel heading = UIFactory.heading("Library Reports & Summary");
-        JLabel date = UIFactory.label("Generated: " + new SimpleDateFormat("MMMM dd, yyyy  HH:mm").format(new Date()));
+        JLabel heading = SetUIClass.heading("Library Reports & Summary");
+        JLabel date = SetUIClass.label("Generated: " + new SimpleDateFormat("MMMM dd, yyyy  HH:mm").format(new Date()));
         p.add(heading, BorderLayout.WEST);
         p.add(date,    BorderLayout.EAST);
         return p;
@@ -116,14 +116,14 @@ public class ReportsPanel extends JPanel {
     private JPanel buildGenreTable() {
         JPanel p = new JPanel(new BorderLayout(0, 8));
         p.setBackground(Theme.BG_DARK);
-        p.add(UIFactory.heading("Books by Genre"), BorderLayout.NORTH);
+        p.add(SetUIClass.heading("Books by Genre"), BorderLayout.NORTH);
 
         String[] cols = {"Genre", "Titles", "Total Copies"};
         DefaultTableModel m = new DefaultTableModel(cols, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable t = new JTable(m);
-        UIFactory.styleTable(t);
+        SetUIClass.styleTable(t);
 
         try {
             for (Object[] row : bookDAO.getGenreBreakdown())
@@ -132,7 +132,7 @@ public class ReportsPanel extends JPanel {
             m.addRow(new Object[]{"Error", "-", ex.getMessage()});
         }
 
-        p.add(UIFactory.scrollPane(t), BorderLayout.CENTER);
+        p.add(SetUIClass.scrollPane(t), BorderLayout.CENTER);
         p.add(buildExportBtn(m, "genre_report"), BorderLayout.SOUTH);
         return p;
     }
@@ -140,14 +140,14 @@ public class ReportsPanel extends JPanel {
     private JPanel buildTopBorrowedTable() {
         JPanel p = new JPanel(new BorderLayout(0, 8));
         p.setBackground(Theme.BG_DARK);
-        p.add(UIFactory.heading("Most Borrowed Books (Top 10)"), BorderLayout.NORTH);
+        p.add(SetUIClass.heading("Most Borrowed Books (Top 10)"), BorderLayout.NORTH);
 
         String[] cols = {"Title", "Author", "Times Borrowed"};
         DefaultTableModel m = new DefaultTableModel(cols, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
         };
         JTable t = new JTable(m);
-        UIFactory.styleTable(t);
+        SetUIClass.styleTable(t);
 
         try {
             for (Object[] row : bookDAO.getTopBorrowed())
@@ -156,14 +156,14 @@ public class ReportsPanel extends JPanel {
             m.addRow(new Object[]{"Error", "-", ex.getMessage()});
         }
 
-        p.add(UIFactory.scrollPane(t), BorderLayout.CENTER);
+        p.add(SetUIClass.scrollPane(t), BorderLayout.CENTER);
         p.add(buildExportBtn(m, "top_borrowed"), BorderLayout.SOUTH);
         return p;
     }
 
     // EXPORT TO CSV 
     private JButton buildExportBtn(DefaultTableModel m, String filename) {
-        JButton btn = UIFactory.neutralBtn("Export CSV");
+        JButton btn = SetUIClass.neutralBtn("Export CSV");
         btn.addActionListener(e -> exportCSV(m, filename));
         return btn;
     }

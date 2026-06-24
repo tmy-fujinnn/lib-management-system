@@ -3,7 +3,7 @@ package library.db;
 import java.sql.SQLException;
 import java.util.List;
 
-public interface CRUDRepository<T> {
+public interface BookOperations<T> {
 
     // Persist a new entity. Returns empty string on success, error message on failure.
     String add(T entity);

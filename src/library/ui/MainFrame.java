@@ -120,7 +120,7 @@ public class MainFrame extends JFrame {
         sidebar.add(Box.createVerticalGlue());
 
         // Separator 
-        JSeparator sep = UIFactory.separator();
+        JSeparator sep = SetUIClass.separator();
         sep.setMaximumSize(new Dimension(210, 1));
         sidebar.add(sep);
 
