@@ -12,9 +12,10 @@ public class DatabaseConnection {
     private static String dbPass = null;
     private static Connection connection = null;
 
-    private DatabaseConnection() {}
+    private DatabaseConnection() {
+    }
 
-     // Called by DBConfigDialog with the user-supplied credentials.
+    // Called by DBConfigDialog with the user-supplied credentials.
     public static boolean configure(String url, String user, String password) {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -22,15 +23,15 @@ public class DatabaseConnection {
             Connection test = DriverManager.getConnection(url, user, password);
             test.close();
             // stores credentials if good
-            dbUrl  = url;
+            dbUrl = url;
             dbUser = user;
             dbPass = password;
-            connection = null; 
+            connection = null;
             return true;
         } catch (ClassNotFoundException e) {
             JOptionPane.showMessageDialog(null,
-                "MySQL JDBC Driver not found.\nAdd mysql-connector-java.jar to your build path.",
-                "Driver Missing", JOptionPane.ERROR_MESSAGE);
+                    "MySQL JDBC Driver not found.\nAdd mysql-connector-java.jar to your build path.",
+                    "Driver Missing", JOptionPane.ERROR_MESSAGE);
             return false;
         } catch (SQLException e) {
             System.err.println("DB config test failed: " + e.getMessage());
@@ -38,12 +39,12 @@ public class DatabaseConnection {
         }
     }
 
-    // Returns an open connection then creating one if needed. 
+    // Returns an open connection then creating one if needed.
     public static Connection getConnection() {
         if (dbUrl == null) {
             JOptionPane.showMessageDialog(null,
-                "Database not configured yet. Please restart the application.",
-                "Not Configured", JOptionPane.ERROR_MESSAGE);
+                    "Database not configured yet. Please restart the application.",
+                    "Not Configured", JOptionPane.ERROR_MESSAGE);
             return null;
         }
         try {
@@ -53,12 +54,12 @@ public class DatabaseConnection {
             }
         } catch (ClassNotFoundException e) {
             JOptionPane.showMessageDialog(null,
-                "MySQL JDBC Driver not found.\nAdd mysql-connector-java.jar to your build path.",
-                "Driver Missing", JOptionPane.ERROR_MESSAGE);
+                    "MySQL JDBC Driver not found.\nAdd mysql-connector-java.jar to your build path.",
+                    "Driver Missing", JOptionPane.ERROR_MESSAGE);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null,
-                "Database connection lost:\n" + e.getMessage(),
-                "Connection Error", JOptionPane.ERROR_MESSAGE);
+                    "Database connection lost:\n" + e.getMessage(),
+                    "Connection Error", JOptionPane.ERROR_MESSAGE);
         }
         return connection;
     }

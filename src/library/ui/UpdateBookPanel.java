@@ -25,11 +25,11 @@ public class UpdateBookPanel extends JPanel { // update books panel
     // Edit section
     private JPanel editCard;
     private JTextField isbnField, titleField, authorField, genreField,
-                       publisherField, yearField, totalField, availField;
+            publisherField, yearField, totalField, availField;
     private JLabel statusLabel;
     private int selectedBookId = -1;
 
-    private static final String[] COLS = {"ID", "ISBN", "Title", "Author", "Genre", "Year", "Total", "Avail."};
+    private static final String[] COLS = { "ID", "ISBN", "Title", "Author", "Genre", "Year", "Total", "Avail." };
 
     public UpdateBookPanel(User user) {
         this.user = user;
@@ -37,8 +37,7 @@ public class UpdateBookPanel extends JPanel { // update books panel
         setBackground(Theme.BG_DARK);
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT,
-            buildSearchSection(), buildEditSection());
+        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, buildSearchSection(), buildEditSection());
         split.setDividerLocation(260);
         split.setResizeWeight(0.4);
         split.setBorder(null);
@@ -64,7 +63,10 @@ public class UpdateBookPanel extends JPanel { // update books panel
         p.add(bar, BorderLayout.NORTH);
 
         searchModel = new DefaultTableModel(COLS, 0) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
+            @Override
+            public boolean isCellEditable(int r, int c) {
+                return false;
+            }
         };
         searchTable = new JTable(searchModel);
         SetUIClass.styleTable(searchTable);
@@ -88,7 +90,7 @@ public class UpdateBookPanel extends JPanel { // update books panel
 
         GridBagConstraints gc = new GridBagConstraints();
         gc.insets = new Insets(6, 8, 6, 8);
-        gc.fill   = GridBagConstraints.HORIZONTAL;
+        gc.fill = GridBagConstraints.HORIZONTAL;
         gc.anchor = GridBagConstraints.WEST;
 
         isbnField = SetUIClass.textField(20);
@@ -101,33 +103,39 @@ public class UpdateBookPanel extends JPanel { // update books panel
         availField = SetUIClass.textField(8);
 
         JLabel heading = SetUIClass.heading("2. Edit book details");
-        gc.gridx = 0; gc.gridy = 0; gc.gridwidth = 4;
+        gc.gridx = 0;
+        gc.gridy = 0;
+        gc.gridwidth = 4;
         gc.insets = new Insets(4, 8, 14, 8);
         editCard.add(heading, gc);
         gc.gridwidth = 1;
         gc.insets = new Insets(6, 8, 6, 8);
 
-        addRow(editCard, gc, 1, "ISBN *", isbnField,  "Title *", titleField);
-        addRow(editCard, gc, 2, "Author *", authorField,  "Genre", genreField);
-        addRow(editCard, gc, 3, "Publisher", publisherField,"Year *", yearField);
-        addRow(editCard, gc, 4, "Total Copies *", totalField,"Available Copies *", availField);
+        addRow(editCard, gc, 1, "ISBN *", isbnField, "Title *", titleField);
+        addRow(editCard, gc, 2, "Author *", authorField, "Genre", genreField);
+        addRow(editCard, gc, 3, "Publisher", publisherField, "Year *", yearField);
+        addRow(editCard, gc, 4, "Total Copies *", totalField, "Available Copies *", availField);
 
         JButton updateBtn = SetUIClass.successBtn("Save Changes");
-        JButton resetBtn  = SetUIClass.neutralBtn("Reset Fields");
+        JButton resetBtn = SetUIClass.neutralBtn("Reset Fields");
         updateBtn.addActionListener(e -> doUpdate());
         resetBtn.addActionListener(e -> clearEdit());
 
         JPanel btnRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
         btnRow.setBackground(Theme.BG_CARD);
-        btnRow.add(updateBtn); btnRow.add(resetBtn);
+        btnRow.add(updateBtn);
+        btnRow.add(resetBtn);
 
-        gc.gridx = 0; gc.gridy = 5; gc.gridwidth = 4;
+        gc.gridx = 0;
+        gc.gridy = 5;
+        gc.gridwidth = 4;
         gc.insets = new Insets(14, 8, 4, 8);
         editCard.add(btnRow, gc);
 
         statusLabel = new JLabel(" ");
         statusLabel.setFont(Theme.FONT_SMALL);
-        gc.gridy = 6; gc.insets = new Insets(2, 12, 6, 8);
+        gc.gridy = 6;
+        gc.insets = new Insets(2, 12, 6, 8);
         editCard.add(statusLabel, gc);
 
         outer.add(editCard, BorderLayout.NORTH);
@@ -135,12 +143,21 @@ public class UpdateBookPanel extends JPanel { // update books panel
     }
 
     private void addRow(JPanel p, GridBagConstraints gc,
-                        int row, String l1, JComponent f1, String l2, JComponent f2) {
-        gc.gridy = row; gc.gridwidth = 1;
-        gc.gridx = 0; gc.weightx = 0; p.add(SetUIClass.label(l1), gc);
-        gc.gridx = 1; gc.weightx = 1; p.add(f1, gc);
-        gc.gridx = 2; gc.weightx = 0; p.add(SetUIClass.label(l2), gc);
-        gc.gridx = 3; gc.weightx = 1; p.add(f2, gc);
+            int row, String l1, JComponent f1, String l2, JComponent f2) {
+        gc.gridy = row;
+        gc.gridwidth = 1;
+        gc.gridx = 0;
+        gc.weightx = 0;
+        p.add(SetUIClass.label(l1), gc);
+        gc.gridx = 1;
+        gc.weightx = 1;
+        p.add(f1, gc);
+        gc.gridx = 2;
+        gc.weightx = 0;
+        p.add(SetUIClass.label(l2), gc);
+        gc.gridx = 3;
+        gc.weightx = 1;
+        p.add(f2, gc);
     }
 
     private void doSearch() {
@@ -149,9 +166,9 @@ public class UpdateBookPanel extends JPanel { // update books panel
         try {
             List<Book> books = kw.isEmpty() ? bookDAO.getAllBooks() : bookDAO.searchBooks(kw);
             for (Book b : books)
-                searchModel.addRow(new Object[]{
-                    b.getId(), b.getIsbn(), b.getTitle(), b.getAuthor(),
-                    b.getGenre(), b.getYearPublished(), b.getCopiesTotal(), b.getCopiesAvailable()
+                searchModel.addRow(new Object[] {
+                        b.getId(), b.getIsbn(), b.getTitle(), b.getAuthor(),
+                        b.getGenre(), b.getYearPublished(), b.getCopiesTotal(), b.getCopiesAvailable()
                 });
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
@@ -160,7 +177,11 @@ public class UpdateBookPanel extends JPanel { // update books panel
 
     private void loadSelectedBook() {
         int row = searchTable.getSelectedRow();
-        if (row < 0) { JOptionPane.showMessageDialog(this, "Select a book from the table first.", "No Selection", JOptionPane.WARNING_MESSAGE); return; }
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Select a book from the table first.", "No Selection",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         selectedBookId = (int) searchModel.getValueAt(row, 0);
         isbnField.setText(searchModel.getValueAt(row, 1).toString());
         titleField.setText(searchModel.getValueAt(row, 2).toString());
@@ -174,28 +195,40 @@ public class UpdateBookPanel extends JPanel { // update books panel
     }
 
     private void doUpdate() {
-        if (selectedBookId < 0) { JOptionPane.showMessageDialog(this, "Load a book first using the search above.", "No Book Loaded", JOptionPane.WARNING_MESSAGE); return; }
+        if (selectedBookId < 0) {
+            JOptionPane.showMessageDialog(this, "Load a book first using the search above.", "No Book Loaded",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
 
         String[] errs = {
-            Validator.validateISBN(isbnField.getText()),
-            Validator.validateTitle(titleField.getText()),
-            Validator.validateAuthor(authorField.getText()),
-            Validator.validateYear(yearField.getText()),
-            Validator.validateCopies(totalField.getText()),
-            Validator.validateCopies(availField.getText())
+                Validator.validateISBN(isbnField.getText()),
+                Validator.validateTitle(titleField.getText()),
+                Validator.validateAuthor(authorField.getText()),
+                Validator.validateYear(yearField.getText()),
+                Validator.validateCopies(totalField.getText()),
+                Validator.validateCopies(availField.getText())
         };
-        for (String e : errs) { if (!e.isEmpty()) { showStatus(e, false); return; } }
+        for (String e : errs) {
+            if (!e.isEmpty()) {
+                showStatus(e, false);
+                return;
+            }
+        }
 
         int total = Integer.parseInt(totalField.getText().trim());
         int avail = Integer.parseInt(availField.getText().trim());
-        if (avail > total) { showStatus("Available copies cannot exceed total copies.", false); return; }
+        if (avail > total) {
+            showStatus("Available copies cannot exceed total copies.", false);
+            return;
+        }
 
         Book b = new Book(selectedBookId,
-            isbnField.getText().trim(), titleField.getText().trim(),
-            authorField.getText().trim(), genreField.getText().trim(),
-            publisherField.getText().trim(),
-            Integer.parseInt(yearField.getText().trim()),
-            total, avail, user.getUsername());
+                isbnField.getText().trim(), titleField.getText().trim(),
+                authorField.getText().trim(), genreField.getText().trim(),
+                publisherField.getText().trim(),
+                Integer.parseInt(yearField.getText().trim()),
+                total, avail, user.getUsername());
 
         String result = bookDAO.updateBook(b);
         if (result.isEmpty()) {
@@ -205,16 +238,21 @@ public class UpdateBookPanel extends JPanel { // update books panel
             showStatus(result, false);
         }
     }
-    
-    // clear 
+
+    // clear
     private void clearEdit() {
-        isbnField.setText(""); titleField.setText(""); authorField.setText("");
-        genreField.setText(""); publisherField.setText(""); yearField.setText("");
-        totalField.setText(""); availField.setText("");
+        isbnField.setText("");
+        titleField.setText("");
+        authorField.setText("");
+        genreField.setText("");
+        publisherField.setText("");
+        yearField.setText("");
+        totalField.setText("");
+        availField.setText("");
         selectedBookId = -1;
         statusLabel.setText(" ");
     }
-    
+
     // show status
     private void showStatus(String msg, boolean ok) {
         statusLabel.setForeground(ok ? Theme.SUCCESS : Theme.DANGER);
