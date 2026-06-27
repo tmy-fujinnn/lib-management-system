@@ -30,6 +30,8 @@ public class BookToDB implements BookOperations<Book> {
             ps.executeUpdate();
             return "";
         } catch (SQLIntegrityConstraintViolationException e) {
+            // Relies on a UNIQUE constraint on isbn in the DB schema rather than a pre-check query,
+            // so this catch is the actual duplicate-ISBN guard.
             return "A book with this ISBN already exists.";
         } catch (SQLException e) {
             return "Error adding book: " + e.getMessage();
@@ -51,6 +53,8 @@ public class BookToDB implements BookOperations<Book> {
     // SEARCH 
     public List<Book> searchBooks(String keyword) throws SQLException {
         List<Book> list = new ArrayList<>();
+        // Single keyword matched against multiple columns via LIKE wildcards so a search box
+        // can find a book by title, author, ISBN, or genre without separate search fields.
         String sql = "SELECT * FROM books WHERE " +
                      "title LIKE ? OR author LIKE ? OR isbn LIKE ? OR genre LIKE ? " +
                      "ORDER BY id";
@@ -83,6 +87,8 @@ public class BookToDB implements BookOperations<Book> {
             ps.executeUpdate();
             return "";
         } catch (SQLIntegrityConstraintViolationException e) {
+            // Same UNIQUE-constraint guard as addBook, but here it means the edited ISBN
+            // now collides with a different existing book.
             return "ISBN conflict: another book has this ISBN.";
         } catch (SQLException e) {
             return "Error updating book: " + e.getMessage();
@@ -96,6 +102,8 @@ public class BookToDB implements BookOperations<Book> {
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, bookId);
             int rows = ps.executeUpdate();
+            // executeUpdate() returning 0 means no row matched the id, so the caller is told
+            // "not found" rather than silently treating it as a successful delete.
             return rows > 0 ? "" : "Book not found.";
         } catch (SQLException e) {
             return "Error deleting book: " + e.getMessage();
@@ -107,6 +115,9 @@ public class BookToDB implements BookOperations<Book> {
     public int getTotalCopies() throws SQLException { return countQuery("SELECT COALESCE(SUM(copies_total),0) FROM books"); }
     public int getTotalAvailable() throws SQLException { return countQuery("SELECT COALESCE(SUM(copies_available),0) FROM books"); }
     public int getTotalBorrowed() throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='borrowed'"); }
+    // Overdue is computed two ways combined: rows already flagged 'overdue' by the sync job,
+    // plus rows still marked 'borrowed' whose due_date has already passed but haven't been
+    // synced yet — keeps the count accurate even between sync runs.
     public int getOverdueCount() throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='overdue' OR (status='borrowed' AND due_date < CURDATE())"); }
 
     // Genre breakdown: returns Object[][] for table model
@@ -125,6 +136,8 @@ public class BookToDB implements BookOperations<Book> {
 
     // Top borrowed books 
     public Object[][] getTopBorrowed() throws SQLException {
+        // LEFT JOIN (not INNER) so books with zero borrow_records still appear with a count of 0,
+        // instead of being dropped from the ranking entirely.
         String sql = "SELECT b.title, b.author, COUNT(br.id) as times_borrowed " +
                      "FROM books b LEFT JOIN borrow_records br ON b.id = br.book_id " +
                      "GROUP BY b.id ORDER BY times_borrowed DESC LIMIT 10";

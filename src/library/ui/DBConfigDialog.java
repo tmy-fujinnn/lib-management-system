@@ -35,7 +35,7 @@ public class DBConfigDialog extends JDialog {
         setLayout(new BorderLayout());
 
         add(buildHeader(), BorderLayout.NORTH);
-        add(buildForm(),   BorderLayout.CENTER);
+        add(buildForm(), BorderLayout.CENTER);
     }
 
     private JPanel buildHeader() {
@@ -44,13 +44,16 @@ public class DBConfigDialog extends JDialog {
         p.setBorder(BorderFactory.createEmptyBorder(24, 24, 8, 24));
 
         GridBagConstraints gc = new GridBagConstraints();
-        gc.gridx = 0; gc.gridy = 0; gc.anchor = GridBagConstraints.CENTER;
+        gc.gridx = 0;
+        gc.gridy = 0;
+        gc.anchor = GridBagConstraints.CENTER;
 
-        JLabel icon  = new JLabel("🗄️");
+        JLabel icon = new JLabel("🗄️");
         icon.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 32));
         p.add(icon, gc);
 
-        gc.gridy = 1; gc.insets = new Insets(6, 0, 2, 0);
+        gc.gridy = 1;
+        gc.insets = new Insets(6, 0, 2, 0);
         JLabel title = SetUIClass.heading("MySQL Connection Setup");
         title.setForeground(Theme.ACCENT);
         p.add(title, gc);
@@ -74,26 +77,35 @@ public class DBConfigDialog extends JDialog {
 
         hostField = SetUIClass.textField(16);
         portField = SetUIClass.textField(6);
-        dbField   = SetUIClass.textField(16);
+        dbField = SetUIClass.textField(16);
         userField = SetUIClass.textField(16);
         passField = SetUIClass.passwordField(16);
 
         // Pre-fill from saved config or sensible defaults
         hostField.setText(saved.getProperty("db.host", "localhost"));
         portField.setText(saved.getProperty("db.port", "3306"));
-        dbField.setText(  saved.getProperty("db.name", "library_ms"));
-        userField.setText( saved.getProperty("db.user", "root"));
+        dbField.setText(saved.getProperty("db.name", "library_ms"));
+        userField.setText(saved.getProperty("db.user", "root"));
 
         GridBagConstraints gc = new GridBagConstraints();
-        gc.insets  = new Insets(7, 8, 7, 8);
-        gc.fill    = GridBagConstraints.HORIZONTAL;
-        gc.anchor  = GridBagConstraints.WEST;
+        gc.insets = new Insets(7, 8, 7, 8);
+        gc.fill = GridBagConstraints.HORIZONTAL;
+        gc.anchor = GridBagConstraints.WEST;
 
         // Host + Port on same row
-        gc.gridy = 0; gc.gridx = 0; gc.weightx = 0; card.add(SetUIClass.label("Host"), gc);
-        gc.gridx = 1; gc.weightx = 2; card.add(hostField, gc);
-        gc.gridx = 2; gc.weightx = 0; card.add(SetUIClass.label("Port"), gc);
-        gc.gridx = 3; gc.weightx = 0.5; card.add(portField, gc);
+        gc.gridy = 0;
+        gc.gridx = 0;
+        gc.weightx = 0;
+        card.add(SetUIClass.label("Host"), gc);
+        gc.gridx = 1;
+        gc.weightx = 2;
+        card.add(hostField, gc);
+        gc.gridx = 2;
+        gc.weightx = 0;
+        card.add(SetUIClass.label("Port"), gc);
+        gc.gridx = 3;
+        gc.weightx = 0.5;
+        card.add(portField, gc);
 
         // Database name
         addFormRow(card, gc, 1, "Database Name", dbField);
@@ -111,24 +123,30 @@ public class DBConfigDialog extends JDialog {
         rememberBox.setBackground(Theme.BG_CARD);
         rememberBox.setSelected(true);
 
-        gc.gridy = 4; gc.gridx = 0; gc.gridwidth = 4; gc.weightx = 1;
+        gc.gridy = 4;
+        gc.gridx = 0;
+        gc.gridwidth = 4;
+        gc.weightx = 1;
         gc.insets = new Insets(10, 8, 4, 8);
         card.add(rememberBox, gc);
 
         // Connect button
         JButton connectBtn = SetUIClass.successBtn("Connect to Database");
         connectBtn.setPreferredSize(new Dimension(220, 38));
-        gc.gridy = 5; gc.insets = new Insets(10, 8, 6, 8);
+        gc.gridy = 5;
+        gc.insets = new Insets(10, 8, 6, 8);
         card.add(connectBtn, gc);
 
         statusLabel = new JLabel(" ");
         statusLabel.setFont(Theme.FONT_SMALL);
-        gc.gridy = 6; gc.insets = new Insets(2, 12, 8, 8);
+        gc.gridy = 6;
+        gc.insets = new Insets(2, 12, 8, 8);
         card.add(statusLabel, gc);
 
         connectBtn.addActionListener(e -> {
             if (validateAndConnect()) {
-                if (rememberBox.isSelected()) saveConfig();
+                if (rememberBox.isSelected())
+                    saveConfig();
                 connected = true;
                 dispose();
             }
@@ -142,10 +160,15 @@ public class DBConfigDialog extends JDialog {
     }
 
     private void addFormRow(JPanel card, GridBagConstraints gc, int row, String labelText, JComponent field) {
-        gc.gridy = row; gc.gridwidth = 1;
-        gc.gridx = 0; gc.weightx = 0; gc.insets = new Insets(7, 8, 7, 8);
+        gc.gridy = row;
+        gc.gridwidth = 1;
+        gc.gridx = 0;
+        gc.weightx = 0;
+        gc.insets = new Insets(7, 8, 7, 8);
         card.add(SetUIClass.label(labelText), gc);
-        gc.gridx = 1; gc.gridwidth = 3; gc.weightx = 1;
+        gc.gridx = 1;
+        gc.gridwidth = 3;
+        gc.weightx = 1;
         card.add(field, gc);
         gc.gridwidth = 1;
     }
@@ -154,7 +177,7 @@ public class DBConfigDialog extends JDialog {
     private boolean validateAndConnect() {
         String host = hostField.getText().trim();
         String port = portField.getText().trim();
-        String db   = dbField.getText().trim();
+        String db = dbField.getText().trim();
         String user = userField.getText().trim();
         String pass = new String(passField.getPassword());
 
@@ -173,7 +196,10 @@ public class DBConfigDialog extends JDialog {
         repaint();
 
         String url = "jdbc:mysql://" + host + ":" + port + "/" + db +
-                     "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+                "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+        // configure() both tests the credentials and, if valid, stores them as the
+        // app-wide
+        // connection settings used by every DAO via DatabaseConnection.getConnection().
         boolean ok = DatabaseConnection.configure(url, user, pass);
         if (ok) {
             showStatus("Connected successfully!", true);
@@ -191,7 +217,8 @@ public class DBConfigDialog extends JDialog {
         if (f.exists()) {
             try (FileInputStream fis = new FileInputStream(f)) {
                 p.load(fis);
-            } catch (IOException ignored) {}
+            } catch (IOException ignored) {
+            }
         }
         return p;
     }
@@ -215,5 +242,7 @@ public class DBConfigDialog extends JDialog {
         statusLabel.setText(msg);
     }
 
-    public boolean isConnected() { return connected; }
+    public boolean isConnected() {
+        return connected;
+    }
 }

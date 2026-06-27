@@ -46,6 +46,8 @@ public class Book extends BaseModel { // extend BaseEntity
         if (author == null || author.isBlank()) return "Author is required.";
         if (copiesTotal < 0) return "Copies total cannot be negative.";
         if (copiesAvailable < 0) return "Copies available cannot be negative.";
+        // Core inventory invariant: you can never have more copies "available to borrow"
+        // than the library actually owns.
         if (copiesAvailable > copiesTotal) return "Available copies cannot exceed total.";
         return "";  // valid
     }

@@ -23,7 +23,8 @@ public class DatabaseConnection {
     public static boolean configure(String url, String user, String password) {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            // Test the connection
+            // Open-then-immediately-close a connection purely to validate the credentials
+            // before committing to them — avoids storing a URL/user/pass combo that doesn't work.
             Connection test = DriverManager.getConnection(url, user, password);
             test.close();
             // If we get here the credentials are good — store them
@@ -52,6 +53,8 @@ public class DatabaseConnection {
             return null;
         }
         try {
+            // Lazily (re)create the shared connection: covers both the first call and the case
+            // where a previously-open connection has silently dropped (e.g. DB restart, timeout).
             if (connection == null || connection.isClosed()) {
                 Class.forName("com.mysql.cj.jdbc.Driver");
                 connection = DriverManager.getConnection(dbUrl, dbUser, dbPass);

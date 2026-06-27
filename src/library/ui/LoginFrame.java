@@ -14,11 +14,11 @@ public class LoginFrame extends JFrame {
     private final UserToDB userDAO = new UserToDB();
 
     // Login components
-    private JTextField     loginUserField;
+    private JTextField loginUserField;
     private JPasswordField loginPassField;
 
     // Register components
-    private JTextField     regUserField;
+    private JTextField regUserField;
     private JPasswordField regPassField;
     private JPasswordField regConfirmField;
 
@@ -34,7 +34,7 @@ public class LoginFrame extends JFrame {
         setLayout(new BorderLayout());
 
         add(buildHeader(), BorderLayout.NORTH);
-        add(buildTabs(),   BorderLayout.CENTER);
+        add(buildTabs(), BorderLayout.CENTER);
         add(buildFooter(), BorderLayout.SOUTH);
 
         setVisible(true);
@@ -58,9 +58,12 @@ public class LoginFrame extends JFrame {
         sub.setForeground(Theme.TEXT_MUTED);
 
         GridBagConstraints gc = new GridBagConstraints();
-        gc.gridx = 0; gc.gridy = 0; gc.insets = new Insets(0,0,6,0);
+        gc.gridx = 0;
+        gc.gridy = 0;
+        gc.insets = new Insets(0, 0, 6, 0);
         p.add(icon, gc);
-        gc.gridy = 1; gc.insets = new Insets(0,0,2,0);
+        gc.gridy = 1;
+        gc.insets = new Insets(0, 0, 2, 0);
         p.add(title, gc);
         gc.gridy = 2;
         p.add(sub, gc);
@@ -73,7 +76,7 @@ public class LoginFrame extends JFrame {
         tabs.setFont(Theme.FONT_BTN);
         tabs.setBackground(Theme.BG_PANEL);
         tabs.setForeground(Theme.TEXT_PRIMARY);
-        tabs.addTab("  Login  ",    buildLoginPanel());
+        tabs.addTab("  Login  ", buildLoginPanel());
         tabs.addTab("  Register  ", buildRegisterPanel());
         tabs.setBorder(BorderFactory.createEmptyBorder(0, 16, 0, 16));
         return tabs;
@@ -96,7 +99,8 @@ public class LoginFrame extends JFrame {
         gc.fill = GridBagConstraints.HORIZONTAL;
         gc.insets = new Insets(6, 0, 6, 0);
 
-        gc.gridy = 0; gc.gridx = 0;
+        gc.gridy = 0;
+        gc.gridx = 0;
         p.add(SetUIClass.label("Username"), gc);
         gc.gridy = 1;
         p.add(loginUserField, gc);
@@ -180,6 +184,8 @@ public class LoginFrame extends JFrame {
                 dispose();
                 new MainFrame(user);
             } else {
+                // Generic message on failure (no "wrong password" vs "wrong username"
+                // distinction) so the login form doesn't reveal which usernames exist.
                 showError("Incorrect username or password.");
                 loginPassField.setText("");
             }
@@ -191,25 +197,34 @@ public class LoginFrame extends JFrame {
     private void doRegister() {
         String username = regUserField.getText().trim();
         String password = new String(regPassField.getPassword());
-        String confirm  = new String(regConfirmField.getPassword());
+        String confirm = new String(regConfirmField.getPassword());
 
         // Validate
         String err = Validator.validateUsername(username);
-        if (!err.isEmpty()) { showError(err); return; }
+        if (!err.isEmpty()) {
+            showError(err);
+            return;
+        }
 
         err = Validator.validatePassword(password);
-        if (!err.isEmpty()) { showError(err); return; }
+        if (!err.isEmpty()) {
+            showError(err);
+            return;
+        }
 
         if (!password.equals(confirm)) {
             showError("Passwords do not match.");
             return;
         }
 
+        // Username-uniqueness is checked again inside userDAO.register(), so format
+        // validation
+        // here is just a fast first pass before the DB round trip.
         String result = userDAO.register(username, password);
         if (result.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                "Account created successfully!\nYou can now log in.",
-                "Success", JOptionPane.INFORMATION_MESSAGE);
+                    "Account created successfully!\nYou can now log in.",
+                    "Success", JOptionPane.INFORMATION_MESSAGE);
             regUserField.setText("");
             regPassField.setText("");
             regConfirmField.setText("");

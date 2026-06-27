@@ -21,7 +21,7 @@ public class DeleteBookPanel extends JPanel {
     private JLabel statusLabel;
 
     private static final String[] COLS = {
-        "ID", "ISBN", "Title", "Author", "Genre", "Year", "Total Copies", "Available"
+            "ID", "ISBN", "Title", "Author", "Genre", "Year", "Total Copies", "Available"
     };
 
     public DeleteBookPanel(User user) {
@@ -31,7 +31,7 @@ public class DeleteBookPanel extends JPanel {
         setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         add(buildTopBar(), BorderLayout.NORTH);
-        add(buildTable(),  BorderLayout.CENTER);
+        add(buildTable(), BorderLayout.CENTER);
         add(buildBottom(), BorderLayout.SOUTH);
 
         loadAll();
@@ -50,7 +50,10 @@ public class DeleteBookPanel extends JPanel {
         JButton searchBtn = SetUIClass.primaryBtn("Search");
         JButton showAllBtn = SetUIClass.neutralBtn("Show All");
         searchBtn.addActionListener(e -> doSearch());
-        showAllBtn.addActionListener(e -> { searchField.setText(""); loadAll(); });
+        showAllBtn.addActionListener(e -> {
+            searchField.setText("");
+            loadAll();
+        });
         searchField.addActionListener(e -> doSearch());
 
         JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
@@ -68,13 +71,16 @@ public class DeleteBookPanel extends JPanel {
 
     private JScrollPane buildTable() {
         model = new DefaultTableModel(COLS, 0) {
-            @Override public boolean isCellEditable(int r, int c) { return false; }
+            @Override
+            public boolean isCellEditable(int r, int c) {
+                return false;
+            }
         };
         table = new JTable(model);
         SetUIClass.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        int[] widths = {40, 130, 220, 140, 90, 55, 90, 80};
+        int[] widths = { 40, 130, 220, 140, 90, 55, 90, 80 };
         for (int i = 0; i < widths.length; i++)
             table.getColumnModel().getColumn(i).setPreferredWidth(widths[i]);
 
@@ -103,7 +109,7 @@ public class DeleteBookPanel extends JPanel {
         left.add(warn);
         left.add(statusLabel);
 
-        p.add(left,      BorderLayout.CENTER);
+        p.add(left, BorderLayout.CENTER);
         p.add(deleteBtn, BorderLayout.EAST);
         return p;
     }
@@ -115,29 +121,32 @@ public class DeleteBookPanel extends JPanel {
             populate(books);
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Error loading books: " + ex.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void doSearch() {
         String kw = searchField.getText().trim();
-        if (kw.isEmpty()) { loadAll(); return; }
+        if (kw.isEmpty()) {
+            loadAll();
+            return;
+        }
         model.setRowCount(0);
         try {
             populate(bookDAO.searchBooks(kw));
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Search error: " + ex.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void populate(List<Book> books) {
         model.setRowCount(0);
         for (Book b : books)
-            model.addRow(new Object[]{
-                b.getId(), b.getIsbn(), b.getTitle(), b.getAuthor(),
-                b.getGenre(), b.getYearPublished(),
-                b.getCopiesTotal(), b.getCopiesAvailable()
+            model.addRow(new Object[] {
+                    b.getId(), b.getIsbn(), b.getTitle(), b.getAuthor(),
+                    b.getGenre(), b.getYearPublished(),
+                    b.getCopiesTotal(), b.getCopiesAvailable()
             });
     }
 
@@ -145,23 +154,28 @@ public class DeleteBookPanel extends JPanel {
         int row = table.getSelectedRow();
         if (row < 0) {
             JOptionPane.showMessageDialog(this, "Please select a book to delete.",
-                "No Selection", JOptionPane.WARNING_MESSAGE);
+                    "No Selection", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        int id = (int)    model.getValueAt(row, 0);
+        int id = (int) model.getValueAt(row, 0);
         String title = (String) model.getValueAt(row, 2);
 
         int confirm = JOptionPane.showConfirmDialog(this,
-            "<html>Are you sure you want to permanently delete:<br><b>" + title + "</b>?<br>" +
-            "<small>This action cannot be undone.</small></html>",
-            "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+                "<html>Are you sure you want to permanently delete:<br><b>" + title + "</b>?<br>" +
+                        "<small>This action cannot be undone.</small></html>",
+                "Confirm Delete", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
-        if (confirm != JOptionPane.YES_OPTION) return;
+        if (confirm != JOptionPane.YES_OPTION)
+            return;
 
         // Double-confirm for admin safety
+        // Second, harder-to-misclick gate: the admin must type the exact title rather
+        // than
+        // just clicking a button, which guards against an accidental delete on the
+        // wrong row.
         String typed = JOptionPane.showInputDialog(this,
-            "Type the book title to confirm deletion:", "Final Confirmation", JOptionPane.WARNING_MESSAGE);
+                "Type the book title to confirm deletion:", "Final Confirmation", JOptionPane.WARNING_MESSAGE);
         if (typed == null || !typed.trim().equalsIgnoreCase(title.trim())) {
             statusLabel.setText("Deletion cancelled — title did not match.");
             statusLabel.setForeground(Theme.WARNING);

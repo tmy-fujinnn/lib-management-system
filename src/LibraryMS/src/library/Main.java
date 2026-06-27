@@ -26,21 +26,22 @@ public class Main {
             boolean connected = showDBConfigDialog();
             if (!connected) {
                 JOptionPane.showMessageDialog(null,
-                    "Cannot start without a database connection.\n" +
-                    "Please check your MySQL settings and try again.",
-                    "Startup Failed", JOptionPane.ERROR_MESSAGE);
+                        "Cannot start without a database connection.\n" +
+                                "Please check your MySQL settings and try again.",
+                        "Startup Failed", JOptionPane.ERROR_MESSAGE);
                 System.exit(0);
             }
         }
 
-        // login screen 
+        // login screen
         SwingUtilities.invokeLater(LoginFrame::new);
     }
 
     // autoconnect
     private static boolean tryAutoConnect() {
         File f = new File(CONFIG_FILE);
-        if (!f.exists()) return false;
+        if (!f.exists())
+            return false;
 
         Properties p = new Properties();
         try (FileInputStream fis = new FileInputStream(f)) {
@@ -57,12 +58,15 @@ public class Main {
         // Password is NOT saved — so we can only try a passwordless connection
         // If that fails, we'll fall through to the dialog
         String url = "jdbc:mysql://" + host + ":" + port + "/" + name +
-                     "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+                "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
 
         return DatabaseConnection.configure(url, user, "");
     }
 
     private static boolean showDBConfigDialog() {
+        // No main window exists yet at this point in startup, so a tiny invisible
+        // JFrame is
+        // created purely to act as a valid parent for the modal DBConfigDialog.
         JFrame dummy = new JFrame();
         dummy.setSize(1, 1);
         dummy.setLocationRelativeTo(null);
@@ -79,13 +83,14 @@ public class Main {
         dummy.dispose();
         return dialog.isConnected();
     }
-    
+
     // UI Setup
     private static void configureUI() {
         // Use the system look and feel as base, then override colours
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         // Global defaults that Swing respects
         UIManager.put("Panel.background", Theme.BG_DARK);
@@ -95,8 +100,8 @@ public class Main {
         UIManager.put("Button.foreground", Theme.TEXT_PRIMARY);
         UIManager.put("TextField.background", Theme.BG_CARD);
         UIManager.put("TextField.foreground", Theme.TEXT_PRIMARY);
-        UIManager.put("TextField.caretForeground",  Theme.ACCENT);
-        UIManager.put("PasswordField.background",  Theme.BG_CARD);
+        UIManager.put("TextField.caretForeground", Theme.ACCENT);
+        UIManager.put("PasswordField.background", Theme.BG_CARD);
         UIManager.put("PasswordField.foreground", Theme.TEXT_PRIMARY);
         UIManager.put("ComboBox.background", Theme.BG_CARD);
         UIManager.put("ComboBox.foreground", Theme.TEXT_PRIMARY);

@@ -16,9 +16,14 @@ public class BorrowToDB {
         if (conn == null) return "No database connection.";
 
         try {
+            // Manual transaction: the availability check, duplicate-borrow check, insert, and
+            // copy decrement must all succeed or all fail together — otherwise two users could
+            // both pass the availability check and over-borrow the last copy of a book.
             conn.setAutoCommit(false);
 
             // Check available copies
+            // FOR UPDATE locks this book's row until commit/rollback, so a concurrent borrow
+            // request for the same book has to wait instead of reading a stale copies_available.
             String checkSql = "SELECT copies_available, title FROM books WHERE id = ? FOR UPDATE";
             try (PreparedStatement ps = conn.prepareStatement(checkSql)) {
                 ps.setInt(1, bookId);
@@ -55,13 +60,17 @@ public class BorrowToDB {
                 ps.executeUpdate();
             }
 
+            // Only now do both writes become visible/permanent, and the row lock is released.
             conn.commit();
             return "";
 
         } catch (SQLException e) {
+            // Undo any partial writes from this transaction if something failed mid-way.
             try { conn.rollback(); } catch (SQLException ignored) {}
             return "Borrow failed: " + e.getMessage();
         } finally {
+            // Restore default auto-commit mode since this Connection is reused (singleton)
+            // by other DAO calls that expect each statement to commit on its own.
             try { conn.setAutoCommit(true); } catch (SQLException ignored) {}
         }
     }
@@ -74,9 +83,13 @@ public class BorrowToDB {
         if (conn == null) return "No database connection.";
 
         try {
+            // Same all-or-nothing reasoning as borrowBook(): marking the record returned and
+            // restoring the available copy count must happen as a single atomic operation.
             conn.setAutoCommit(false);
 
             // Get the book_id from the record
+            // Filtering on status='borrowed' here doubles as a guard against returning the
+            // same record twice — an already-returned record simply won't be found.
             String getSql = "SELECT book_id FROM borrow_records WHERE id = ? AND status = 'borrowed'";
             int bookId;
             try (PreparedStatement ps = conn.prepareStatement(getSql)) {
@@ -117,6 +130,9 @@ public class BorrowToDB {
         List<BorrowRecord> list = new ArrayList<>();
         boolean adminAll = (usernameFilter == null || usernameFilter.isEmpty());
 
+        // Status is recomputed on the fly with a CASE expression instead of trusting the stored
+        // column, so a record shows as "overdue" the moment its due date passes even if the
+        // syncOverdueStatuses() batch job hasn't run yet.
         String sql = "SELECT br.id, br.book_id, b.title, br.username, " +
                      "br.borrow_date, br.due_date, br.return_date, " +
                      "CASE WHEN br.status='borrowed' AND br.due_date < CURDATE() " +
@@ -149,6 +165,9 @@ public class BorrowToDB {
 
     // Mark all overdue records (status update job).
     public void syncOverdueStatuses() {
+        // Persists the "overdue" status for any record that's still flagged as 'borrowed' past
+        // its due date, so reports relying on the stored status column (vs. the on-the-fly
+        // CASE in getRecords) stay consistent.
         String sql = "UPDATE borrow_records SET status='overdue' " +
                      "WHERE status='borrowed' AND due_date < CURDATE()";
         try (Connection conn = DatabaseConnection.getConnection();
