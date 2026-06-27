@@ -17,7 +17,7 @@ import java.util.List;
 public class BorrowPanel extends JPanel {
 
     private final BorrowToDB borrowDAO = new BorrowToDB();
-    private final BookToDB   bookDAO   = new BookToDB();
+    private final BookToDB bookDAO = new BookToDB();
     private final User user;
 
     // Borrow section
@@ -77,7 +77,7 @@ public class BorrowPanel extends JPanel {
         controls.add(searchBtn);
         controls.add(showAllBtn);
 
-        // Due days spinner
+        // Due days selection
         JLabel dueLabel = SetUIClass.label("  Loan period (days):");
         SpinnerNumberModel spinModel = new SpinnerNumberModel(14, 1, 90, 1);
         dueDaysSpinner = new JSpinner(spinModel);
@@ -126,7 +126,7 @@ public class BorrowPanel extends JPanel {
         SetUIClass.styleTable(recordTable);
         recordTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        // Colour-code status column
+        // status cards
         recordTable.getColumnModel().getColumn(6).setCellRenderer(
             new javax.swing.table.DefaultTableCellRenderer() {
                 @Override public Component getTableCellRendererComponent(
@@ -174,7 +174,7 @@ public class BorrowPanel extends JPanel {
         return p;
     }
 
-    // Data loaders
+    // loads data
     private void loadAllBooks() {
         bookModel.setRowCount(0);
         try {
@@ -254,14 +254,15 @@ public class BorrowPanel extends JPanel {
             showStatus(result, false);
         }
     }
-
+    
+    // returns id 
     private void doReturn() {
         int row = recordTable.getSelectedRow();
         if (row < 0) {
             JOptionPane.showMessageDialog(this, "Select a borrow record to return.", "No Selection", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        int    recId = (int)    recordModel.getValueAt(row, 0);
+        int recId = (int)    recordModel.getValueAt(row, 0);
         String title = (String) recordModel.getValueAt(row, 1);
         String stat  = (String) recordModel.getValueAt(row, 6);
 

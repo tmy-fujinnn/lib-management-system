@@ -6,12 +6,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// Data Access Object for Book entities.
-// Implements CRUDRepository demonstrating Abstraction and Polymorphism.
-
 public class BookToDB implements BookOperations<Book> {
 
-    // ADD 
+    // ADD BOOK TO DATABASE 
     public String addBook(Book book) {
         String sql = "INSERT INTO books (isbn, title, author, genre, publisher, " +
                      "year_published, copies_total, copies_available, added_by) " +
@@ -36,7 +33,7 @@ public class BookToDB implements BookOperations<Book> {
         }
     }
 
-    // VIEW ALL 
+    // VIEW BOOKS (get from database then display on JTable)
     public List<Book> getAllBooks() throws SQLException {
         List<Book> list = new ArrayList<>();
         String sql = "SELECT * FROM books ORDER BY id";
@@ -65,7 +62,7 @@ public class BookToDB implements BookOperations<Book> {
         return list;
     }
 
-    // UPDATE 
+    // UPDATE BOOK INFORMATION
     public String updateBook(Book book) {
         String sql = "UPDATE books SET isbn=?, title=?, author=?, genre=?, publisher=?, " +
                      "year_published=?, copies_total=?, copies_available=? WHERE id=?";
@@ -89,7 +86,7 @@ public class BookToDB implements BookOperations<Book> {
         }
     }
 
-    // DELETE 
+    // DELETE BOOK
     public String deleteBook(int bookId) {
         String sql = "DELETE FROM books WHERE id=?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -109,7 +106,7 @@ public class BookToDB implements BookOperations<Book> {
     public int getTotalBorrowed() throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='borrowed'"); }
     public int getOverdueCount() throws SQLException { return countQuery("SELECT COUNT(*) FROM borrow_records WHERE status='overdue' OR (status='borrowed' AND due_date < CURDATE())"); }
 
-    // Genre breakdown: returns Object[][] for table model
+    // Genre breakdown
     public Object[][] getGenreBreakdown() throws SQLException {
         String sql = "SELECT genre, COUNT(*) as cnt, SUM(copies_total) as total_copies " +
                      "FROM books GROUP BY genre ORDER BY cnt DESC";
@@ -162,26 +159,25 @@ public class BookToDB implements BookOperations<Book> {
         );
     }
 
-    // CRUDRepository interface implementations (Polymorphism) 
-    // These delegate to the named methods above, satisfying the interface contract.
+    // Implement BookOperations
 
-    // CRUDRepository.add() 
+    // add book
     @Override
     public String add(Book book) { return addBook(book); }
 
-    // CRUDRepository.getAll() 
+    // get all books
     @Override
     public List<Book> getAll() throws SQLException { return getAllBooks(); }
 
-    // CRUDRepository.search() 
+    // searching
     @Override
     public List<Book> search(String keyword) throws SQLException { return searchBooks(keyword); }
 
-    // CRUDRepository.update() 
+    // updating 
     @Override
     public String update(Book book) { return updateBook(book); }
 
-    // CRUDRepository.delete() 
+    // deleting 
     @Override
     public String delete(int id) { return deleteBook(id); }
 }

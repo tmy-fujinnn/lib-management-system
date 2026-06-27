@@ -10,7 +10,7 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
 
-public class SearchPanel extends JPanel {
+public class SearchPanel extends JPanel { // search for books
 
     private final BookToDB bookDAO = new BookToDB();
     private final User user;
@@ -35,7 +35,8 @@ public class SearchPanel extends JPanel {
 
         loadAll();
     }
-
+    
+    // search bar
     private JPanel buildSearchBar() {
         searchField = SetUIClass.textField(30);
 
@@ -66,7 +67,8 @@ public class SearchPanel extends JPanel {
         wrapper.add(resultLabel, BorderLayout.SOUTH);
         return wrapper;
     }
-
+    
+    // table for display
     private JScrollPane buildTable() {
         model = new DefaultTableModel(COLUMNS, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
@@ -80,11 +82,12 @@ public class SearchPanel extends JPanel {
 
         return SetUIClass.scrollPane(table);
     }
-
+    
+    // loads books
     private void loadAll() {
         model.setRowCount(0);
         try {
-            List<Book> books = bookDAO.getAllBooks();
+            List<Book> books = bookDAO.getAllBooks(); // arraylist of books
             for (Book b : books) {
                 model.addRow(new Object[]{
                     b.getId(), b.getIsbn(), b.getTitle(), b.getAuthor(),
@@ -100,7 +103,7 @@ public class SearchPanel extends JPanel {
         }
     }
 
-    private void doSearch() {
+    private void doSearch() { // search operation
         String kw = searchField.getText().trim();
         if (kw.isEmpty()) { loadAll(); return; }
         model.setRowCount(0);

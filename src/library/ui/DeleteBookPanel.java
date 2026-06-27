@@ -10,7 +10,7 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
 
-public class DeleteBookPanel extends JPanel {
+public class DeleteBookPanel extends JPanel { // deleting books
 
     private final BookToDB bookDAO = new BookToDB();
     private final User user;

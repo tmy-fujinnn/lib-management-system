@@ -11,7 +11,7 @@ import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-public class ReportsPanel extends JPanel {
+public class ReportsPanel extends JPanel { // report generation panel
 
     private final BookToDB bookDAO = new BookToDB();
     private final User user;
@@ -25,7 +25,7 @@ public class ReportsPanel extends JPanel {
         add(buildHeader(),  BorderLayout.NORTH);
         add(buildContent(), BorderLayout.CENTER);
     }
-
+    
     private JPanel buildHeader() {
         JPanel p = new JPanel(new BorderLayout());
         p.setBackground(Theme.BG_DARK);
@@ -45,11 +45,11 @@ public class ReportsPanel extends JPanel {
         gc.insets = new Insets(8, 8, 8, 8);
         gc.weightx = 1;
 
-        // Row 0 – stat cards
+        // stat cards
         gc.gridy = 0; gc.weighty = 0;
         gc.gridx = 0; p.add(buildStatCards(), gc);
 
-        // Row 1 – genre breakdown + top borrowed side by side
+        // genre breakdown + top borrowed side by side
         gc.gridy = 1; gc.weighty = 1;
         gc.gridx = 0; p.add(buildTwoTables(), gc);
 

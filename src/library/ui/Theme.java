@@ -2,7 +2,7 @@ package library.ui;
 
 import java.awt.*;
 
-public class Theme {
+public class Theme { // sets the default colors for the application
 
     // color palletes
 	public static final Color BG_DARK = new Color(33,  37,  41);  

@@ -9,10 +9,7 @@ import java.awt.*;
 import java.io.*;
 import java.util.Properties;
 
-/**
- * Shown on first launch (or if config is missing/invalid).
- */
-
+// connection setup for admin connection to database
 public class DBConfigDialog extends JDialog {
 
     private static final String CONFIG_FILE = "db_config.properties";
@@ -203,7 +200,6 @@ public class DBConfigDialog extends JDialog {
         p.setProperty("db.port", portField.getText().trim());
         p.setProperty("db.name", dbField.getText().trim());
         p.setProperty("db.user", userField.getText().trim());
-        // NOTE: password is intentionally NOT saved for basic security
         try (FileOutputStream fos = new FileOutputStream(CONFIG_FILE)) {
             p.store(fos, "Library MS - Database Configuration (password not saved)");
         } catch (IOException e) {

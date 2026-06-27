@@ -12,7 +12,7 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
 
-public class UpdateBookPanel extends JPanel {
+public class UpdateBookPanel extends JPanel { // update books panel
 
     private final BookToDB bookDAO = new BookToDB();
     private final User user;
@@ -205,7 +205,8 @@ public class UpdateBookPanel extends JPanel {
             showStatus(result, false);
         }
     }
-
+    
+    // clear 
     private void clearEdit() {
         isbnField.setText(""); titleField.setText(""); authorField.setText("");
         genreField.setText(""); publisherField.setText(""); yearField.setText("");
@@ -213,7 +214,8 @@ public class UpdateBookPanel extends JPanel {
         selectedBookId = -1;
         statusLabel.setText(" ");
     }
-
+    
+    // show status
     private void showStatus(String msg, boolean ok) {
         statusLabel.setForeground(ok ? Theme.SUCCESS : Theme.DANGER);
         statusLabel.setText(msg);

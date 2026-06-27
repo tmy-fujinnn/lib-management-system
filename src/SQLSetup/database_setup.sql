@@ -1,8 +1,3 @@
--- ============================================================
--- Library Management System - Database Setup
--- Run this script in MySQL before launching the application
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS library_ms;
 USE library_ms;
 

@@ -10,18 +10,19 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.util.List;
 
-public class ViewBooksPanel extends JPanel {
+public class ViewBooksPanel extends JPanel { // view books display upon login 
 
     private final BookToDB  bookDAO  = new BookToDB();
-    private final User     user;
-    private JTable         table;
+    private final User user;
+    private JTable table;
     private DefaultTableModel model;
-    private JLabel         countLabel;
+    private JLabel countLabel;
 
     private static final String[] COLUMNS = {
         "ID", "ISBN", "Title", "Author", "Genre", "Publisher", "Year", "Total", "Available", "Added By"
     };
-
+    
+    // create panel 
     public ViewBooksPanel(User user) {
         this.user = user;
         setLayout(new BorderLayout(10, 10));
@@ -47,7 +48,8 @@ public class ViewBooksPanel extends JPanel {
         p.add(refresh, BorderLayout.EAST);
         return p;
     }
-
+    
+    // create table
     private JScrollPane buildTable() {
         model = new DefaultTableModel(COLUMNS, 0) {
             @Override public boolean isCellEditable(int r, int c) { return false; }
@@ -62,7 +64,8 @@ public class ViewBooksPanel extends JPanel {
 
         return SetUIClass.scrollPane(table);
     }
-
+    
+    // load data
     private void loadData() {
         model.setRowCount(0);
         try {

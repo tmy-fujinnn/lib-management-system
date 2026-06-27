@@ -164,7 +164,7 @@ public class LoginFrame extends JFrame {
         return p;
     }
 
-    // Actions
+    // LOGIN PROCESS
     private void doLogin() {
         String username = loginUserField.getText().trim();
         String password = new String(loginPassField.getPassword());
@@ -187,7 +187,8 @@ public class LoginFrame extends JFrame {
             showError("Database error: " + ex.getMessage());
         }
     }
-
+    
+    // REGISTER PROCESS
     private void doRegister() {
         String username = regUserField.getText().trim();
         String password = new String(regPassField.getPassword());

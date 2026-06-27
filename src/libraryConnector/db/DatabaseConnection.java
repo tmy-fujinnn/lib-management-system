@@ -5,11 +5,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
-/**
- * Singleton database connection manager.
- * supplied at runtime via DBConfigDialog.
- */
-
 public class DatabaseConnection {
 
     private static String dbUrl = null;
@@ -26,11 +21,11 @@ public class DatabaseConnection {
             // Test the connection
             Connection test = DriverManager.getConnection(url, user, password);
             test.close();
-            // If we get here the credentials are good — store them
+            // stores credentials if good
             dbUrl  = url;
             dbUser = user;
             dbPass = password;
-            connection = null; // reset so next getConnection() creates fresh one
+            connection = null; 
             return true;
         } catch (ClassNotFoundException e) {
             JOptionPane.showMessageDialog(null,
@@ -43,7 +38,7 @@ public class DatabaseConnection {
         }
     }
 
-    // Returns an open connection, creating one if needed. 
+    // Returns an open connection then creating one if needed. 
     public static Connection getConnection() {
         if (dbUrl == null) {
             JOptionPane.showMessageDialog(null,

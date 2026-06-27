@@ -48,14 +48,14 @@ public class Main {
         } catch (IOException e) {
             return false;
         }
-
+        
+        // sets the database names
         String host = p.getProperty("db.host", "localhost");
         String port = p.getProperty("db.port", "3306");
         String name = p.getProperty("db.name", "library_ms");
         String user = p.getProperty("db.user", "root");
 
-        // Password is NOT saved — so we can only try a passwordless connection
-        // If that fails, we'll fall through to the dialog
+        // sets the url for connection
         String url = "jdbc:mysql://" + host + ":" + port + "/" + name +
                      "?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
 
@@ -82,12 +82,11 @@ public class Main {
     
     // UI Setup
     private static void configureUI() {
-        // Use the system look and feel as base, then override colours
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (Exception ignored) {}
 
-        // Global defaults that Swing respects
+        // global defaults for swing
         UIManager.put("Panel.background", Theme.BG_DARK);
         UIManager.put("OptionPane.background", Theme.BG_PANEL);
         UIManager.put("OptionPane.messageForeground", Theme.TEXT_PRIMARY);
@@ -113,7 +112,7 @@ public class Main {
         UIManager.put("CheckBox.foreground", Theme.TEXT_PRIMARY);
         UIManager.put("Label.foreground", Theme.TEXT_PRIMARY);
 
-        // Anti-aliased fonts
+        // fonts
         System.setProperty("awt.useSystemAAFontSettings", "on");
         System.setProperty("swing.aatext", "true");
     }

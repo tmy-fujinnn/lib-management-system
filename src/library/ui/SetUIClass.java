@@ -7,7 +7,7 @@ import javax.swing.text.JTextComponent;
 import java.awt.*;
 import java.awt.event.*;
 
-public class SetUIClass {
+public class SetUIClass { // essentials to be set the design for all frames
 
     // labels
     public static JLabel heading(String text) {

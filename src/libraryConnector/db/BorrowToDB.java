@@ -6,10 +6,8 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+// Borrow a book for a user. Decrements available copies.
 public class BorrowToDB {
-
-     // Borrow a book for a user. Decrements available copies.
-     // Returns empty string on success, error message on failure.
 	
     public String borrowBook(int bookId, String username, Date dueDate) {
         Connection conn = DatabaseConnection.getConnection();
@@ -147,7 +145,7 @@ public class BorrowToDB {
         return list;
     }
 
-    // Mark all overdue records (status update job).
+    // Mark all overdue records
     public void syncOverdueStatuses() {
         String sql = "UPDATE borrow_records SET status='overdue' " +
                      "WHERE status='borrowed' AND due_date < CURDATE()";

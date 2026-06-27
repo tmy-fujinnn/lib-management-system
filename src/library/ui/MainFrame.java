@@ -6,7 +6,7 @@ import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
 
-public class MainFrame extends JFrame {
+public class MainFrame extends JFrame { // main menu
 
     private final User currentUser;
     private JPanel contentArea;
@@ -52,7 +52,7 @@ public class MainFrame extends JFrame {
         logo.add(icon); logo.add(title);
         sidebar.add(logo);
 
-        // ── Welcome Banner ──
+        // WELCOME USER
         JPanel welcome = new JPanel(new GridLayout(3, 1, 0, 2));
         welcome.setBackground(Theme.BG_DARK);
         welcome.setMaximumSize(new Dimension(210, 74));
@@ -75,8 +75,7 @@ public class MainFrame extends JFrame {
         welcome.add(wlabel); welcome.add(wname); welcome.add(wrole);
         sidebar.add(welcome);
 
-        // ── Nav Items ──
-        // label, emoji, adminOnly
+        // sidebar items 
         Object[][] navDefs = {
             {"View Books",    "", false},
             {"Add Book",      "", true },
@@ -202,7 +201,7 @@ public class MainFrame extends JFrame {
         return main;
     }
 
-    // ── SHOW PANEL ────────────────────────────────────────────────────────────
+    // show panel
     public void showPanel(JPanel panel, int navIdx) {
         setNavActive(navIdx);
         String[] titles = {

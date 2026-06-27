@@ -2,14 +2,14 @@ package library.model;
 
 import java.sql.Date;
 
-public class BorrowRecord extends BaseModel {      
+public class BorrowRecord extends BaseModel { // holds borrow records 
 
-    private int    bookId;
+    private int bookId;
     private String bookTitle;
     private String username;
-    private Date   borrowDate;
-    private Date   dueDate;
-    private Date   returnDate;
+    private Date borrowDate;
+    private Date dueDate;
+    private Date returnDate;
     private String status;
 
     public BorrowRecord() {
@@ -18,7 +18,7 @@ public class BorrowRecord extends BaseModel {
 
     public BorrowRecord(int id, int bookId, String bookTitle, String username,
                         Date borrowDate, Date dueDate, Date returnDate, String status) {
-        super(id);  
+        super(id);  // extended from BaseModel
         this.bookId = bookId;
         this.bookTitle = bookTitle;
         this.username = username;
@@ -28,12 +28,12 @@ public class BorrowRecord extends BaseModel {
         this.status = status;
     }
 
-    @Override
+    @Override // gets username 
     public String getDisplayName() {
         return username + " → " + bookTitle;
     }
 
-    @Override
+    @Override // validates inputs
     public String validate() {
         if (bookId <= 0) return "A valid Book ID is required.";
         if (username == null || username.isBlank()) return "Username is required.";
@@ -48,11 +48,11 @@ public class BorrowRecord extends BaseModel {
         return "";  // valid
     }
 
-    public boolean isReturned() {
+    public boolean isReturned() { // returns returned status
         return "returned".equalsIgnoreCase(status);
     }
 
-    public boolean isOverdue() {
+    public boolean isOverdue() { // returns overdue status
         if (isReturned()) return false;
         Date today = new Date(System.currentTimeMillis());
         return dueDate != null && today.after(dueDate);
@@ -62,9 +62,9 @@ public class BorrowRecord extends BaseModel {
     public int getBookId() { return bookId; }
     public String getBookTitle() { return bookTitle; }
     public String getUsername() { return username; }
-    public Date   getBorrowDate() { return borrowDate; }
-    public Date   getDueDate() { return dueDate; }
-    public Date   getReturnDate() { return returnDate; }
+    public Date getBorrowDate() { return borrowDate; }
+    public Date getDueDate() { return dueDate; }
+    public Date getReturnDate() { return returnDate; }
     public String getStatus() { return status; }
 
     public void setBookId(int bookId) { this.bookId = bookId; }

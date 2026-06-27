@@ -9,7 +9,7 @@ import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
 
-public class AddBookPanel extends JPanel {
+public class AddBookPanel extends JPanel { // main panel for adding books
 
     private final BookToDB bookDAO = new BookToDB();
     private final User user;

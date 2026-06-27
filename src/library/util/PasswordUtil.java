@@ -4,7 +4,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 public class PasswordUtil {
-
+	// converts each password to a hash type to be stored in the database
     public static String hash(String plaintext) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

@@ -1,26 +1,26 @@
 package library.model;
 
-public class User extends BaseModel {         
+public class User extends BaseModel { // holds user records        
 
     private String username;
     private String role;
 
     public User() {
-        super();
+        super(); // from BaseModel
     }
 
     public User(int id, String username, String role) {
         super(id);                              
         this.username = username;
-        this.role     = role;
+        this.role = role;
     }
 
-    @Override
+    @Override // returns user name
     public String getDisplayName() {
         return username;
     }
 
-    @Override
+    @Override // validates inputs
     public String validate() {
         if (username == null || username.isBlank()) return "Username is required.";
         if (role == null || role.isBlank())         return "Role is required.";
@@ -28,12 +28,13 @@ public class User extends BaseModel {
             !role.equalsIgnoreCase("member"))       return "Role must be 'admin' or 'member'.";
         return "";  // valid
     }
-
-    public String  getUsername() { return username; }
-    public String  getRole()     { return role; }
-    public boolean isAdmin()     { return "admin".equalsIgnoreCase(role); }
+    
+    // gtter and setter
+    public String getUsername() { return username; }
+    public String getRole() { return role; }
+    public boolean isAdmin() { return "admin".equalsIgnoreCase(role); }
     public void setUsername(String username) { this.username = username; }
-    public void setRole(String role)         { this.role = role; }
+    public void setRole(String role) { this.role = role; }
 
     @Override
     public String toString() {

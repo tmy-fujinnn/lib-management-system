@@ -8,7 +8,8 @@ import java.sql.*;
 
 public class UserToDB {
 
-    // Returns User on success, null on failure.
+    // TEST FOR USER
+	// Tests for the credentials then returns User on success
     public User login(String username, String password) throws SQLException {
         String sql = "SELECT id, username, role FROM users WHERE username = ? AND password = SHA2(?, 256)";
         try (Connection conn = DatabaseConnection.getConnection();

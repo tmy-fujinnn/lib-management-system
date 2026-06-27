@@ -1,6 +1,6 @@
 package library.model;
 
-public class Book extends BaseModel { // extend BaseEntity
+public class Book extends BaseModel { // used to hold book records 
 
     // inherits from BaseEntity
     private String isbn;
@@ -13,16 +13,15 @@ public class Book extends BaseModel { // extend BaseEntity
     private int copiesAvailable;
     private String addedBy;
 
-    // sets id to 0 from BaseEntity
     public Book() {
         super();  // Call parent default constructor
     }
 
-    // Parameterized constructor — passes id up to BaseEntity 
+    // constructor passes to BaseModel
     public Book(int id, String isbn, String title, String author, String genre,
                 String publisher, int yearPublished, int copiesTotal,
                 int copiesAvailable, String addedBy) {
-        super(id);  // Let BaseEntity manage the id field
+        super(id);  // Let BaseModel manage the id field
         this.isbn = isbn;
         this.title = title;
         this.author = author;
@@ -50,7 +49,7 @@ public class Book extends BaseModel { // extend BaseEntity
         return "";  // valid
     }
     
-    // Getters and Setters from BaseEntity
+    // Getters and Setters from BaseModel
     public String getIsbn() { return isbn; }
     public String getTitle() { return title; }
     public String getAuthor() { return author; }
