@@ -1,4 +1,4 @@
-package library.db;
+package libraryConnector.db;
 
 import library.model.User;
 import library.util.PasswordUtil;

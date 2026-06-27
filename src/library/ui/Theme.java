@@ -16,7 +16,7 @@ public class Theme {
     public static final Color TEXT_PRIMARY = new Color(237, 242, 247);  
     public static final Color TEXT_MUTED = new Color(160, 174, 192);  
     public static final Color BORDER = new Color(60,  66,  76);  
-    public static final Color TABLE_HEAD   = new Color(33,  37,  41);  
+    public static final Color TABLE_HEAD = new Color(33,  37,  41);  
     public static final Color TABLE_ROW_ALT= new Color(44,  49,  58);  
 
     // fonts

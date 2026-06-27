@@ -1,9 +1,9 @@
 package LibraryMS.src.library;
 
-import library.db.DatabaseConnection;
 import library.ui.DBConfigDialog;
 import library.ui.LoginFrame;
 import library.ui.Theme;
+import libraryConnector.db.DatabaseConnection;
 
 import javax.swing.*;
 import java.awt.*;

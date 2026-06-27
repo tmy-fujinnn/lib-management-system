@@ -1,4 +1,4 @@
-package library.db;
+package libraryConnector.db;
 
 import java.sql.SQLException;
 import java.util.List;

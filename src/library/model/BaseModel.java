@@ -16,7 +16,7 @@ public abstract class BaseModel {
     }
 
     // Getter and setter
-    public int getId()       { return id; }
+    public int getId() { return id; }
     public void setId(int id){ this.id = id; }
     
     // abstract methods

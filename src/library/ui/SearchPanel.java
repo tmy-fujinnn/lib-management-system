@@ -1,8 +1,8 @@
 package library.ui;
 
-import library.db.BookToDB;
 import library.model.Book;
 import library.model.User;
+import libraryConnector.db.BookToDB;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

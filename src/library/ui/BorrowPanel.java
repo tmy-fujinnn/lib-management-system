@@ -1,10 +1,10 @@
 package library.ui;
 
-import library.db.BookToDB;
-import library.db.BorrowToDB;
 import library.model.Book;
 import library.model.BorrowRecord;
 import library.model.User;
+import libraryConnector.db.BookToDB;
+import libraryConnector.db.BorrowToDB;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

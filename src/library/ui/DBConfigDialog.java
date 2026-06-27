@@ -1,9 +1,10 @@
 package library.ui;
 
-import library.db.DatabaseConnection;
-
 import javax.swing.*;
 import javax.swing.border.*;
+
+import libraryConnector.db.DatabaseConnection;
+
 import java.awt.*;
 import java.io.*;
 import java.util.Properties;

@@ -1,8 +1,8 @@
 package library.ui;
 
-import library.db.UserToDB;
 import library.model.User;
 import library.util.Validator;
+import libraryConnector.db.UserToDB;
 
 import javax.swing.*;
 import javax.swing.border.*;
